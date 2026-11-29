@@ -4,7 +4,6 @@ import type { z } from "zod";
 
 import {
     adverbialZodSchema,
-    sentenceExpressionZodSchema,
     multipleChoiceZodSchema,
     sentenceZodSchema,
     sentenceCreateParamsZodSchema,
