@@ -1,56 +1,46 @@
+import { z } from "zod";
 import type { ITopicGenerationParams } from "../../models/topic/topicTypes.js";
+import geminiClient from "../../ai/geminiClient.js";
+import { buildTopicPrompt } from "../prompts/topicPrompt.js";
 
-export const buildTopicPrompt = ({
-    categoryTitle,
-    topicTitle
-}: ITopicGenerationParams): string => {
-    return `
-You are an expert English language teacher and educational content designer.
 
-Your task is to create a learning topic for an English language learning application.
+/////////////// AI RESPONSE SCHEMA ///////////////
 
-CATEGORY:
-${categoryTitle}
+const topicGenerationResponseSchema = z.object({
+    summary: z.string().trim().min(1),
+    explanation: z.string().trim().min(1),
+    generationPrompt: z.string().trim().min(1)
+});
 
-TOPIC:
-${topicTitle}
 
-GENERATION REQUIREMENTS:
+/////////////// GENERATOR ///////////////
 
-1. TITLE
-- Use the exact topic title provided above.
-- Do not rename or modify it.
+export const generateTopic = async (params: ITopicGenerationParams) => {
 
-2. SUMMARY
-- Write a short, clear summary describing what this topic covers.
-- Keep it concise and informative.
-- Write in English.
+    // 1. Build prompt
+    const prompt = buildTopicPrompt(params);
 
-3. EXPLANATION
-- Provide a detailed but easy-to-understand explanation of the topic.
-- Explain its scope and the language-learning concepts it covers.
-- Make it useful for learners of English.
-- Write in English.
+    // 2. Generate AI response
+    const response = await geminiClient.generateText(prompt);
 
-4. GENERATION PROMPT
-- Create detailed instructions that can later be used by another AI model to generate natural English example sentences related to this topic.
-- The instructions must clearly define the subject matter and context of the sentences.
-- Encourage variety in vocabulary and sentence structures.
-- Ensure that generated sentences are relevant to the topic.
-- Do not include specific example sentences in this field.
+    // 3. Parse JSON response
+    let parsedResponse: unknown;
 
-OUTPUT FORMAT:
+    try {
+        parsedResponse = JSON.parse(response);
+    } catch {
+        throw new Error("AI returned an invalid JSON response.");
+    }
 
-Return only valid JSON using exactly this structure:
+    // 4. Validate AI response
+    const validatedResponse = topicGenerationResponseSchema.parse(parsedResponse);
 
-{
-    "title": "${topicTitle}",
-    "summary": "A short summary of the topic.",
-    "explanation": "A detailed explanation of the topic.",
-    "generationPrompt": "Instructions for generating relevant English sentences.",
-    "translations": {}
-}
-
-Do not include explanations outside the JSON, Markdown formatting, or additional properties.
-`;
+    // 5. Return generated topic data
+    return {
+        title: params.topicTitle,
+        summary: validatedResponse.summary,
+        explanation: validatedResponse.explanation,
+        generationPrompt: validatedResponse.generationPrompt,
+        translations: {}
+    };
 };

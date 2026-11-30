@@ -1,25 +1,25 @@
 import OpenAI from "openai";
 
-import aiConfig from "../config/aiConfig.js";
 import type { IAiClient } from "../types/aiTypes.js";
+import { openAiConfig } from "../config/aiConfig.js";
 
 
 class AiClient implements IAiClient {
     private client: OpenAI;
 
     constructor() {
-        if (!aiConfig.apiKey) {
+        if (!openAiConfig.apiKey) {
             throw new Error("OPENAI_API_KEY is not defined.");
         }
 
         this.client = new OpenAI({
-            apiKey: aiConfig.apiKey
+            apiKey: openAiConfig.apiKey
         });
     }
 
     async generateText(prompt: string): Promise<string> {
         const response = await this.client.responses.create({
-            model: aiConfig.model,
+            model: openAiConfig.model,
             input: prompt
         });
 

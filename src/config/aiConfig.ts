@@ -1,8 +1,11 @@
 import env from "./env.js";
 
-const aiConfig = {
+export const openAiConfig = {
     apiKey: env.OPENAI_API_KEY,
     model: env.MODEL
 }
 
-export default aiConfig;
+export const geminiConfig = {
+    apiKey: env.GEMINI_API_KEY,
+    model: env.GEMINI_MODEL
+}
