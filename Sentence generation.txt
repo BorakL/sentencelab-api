@@ -1,0 +1,116 @@
+Tipovi rečenica:
+- Grammar
+	- topic: Present Perfect
+	- text: I have never visited London
+	- what it demonstrates: life experience
+	- multiple choice: have visited
+
+- Vocabulary:
+	- topic: Travelling
+	- text: We need to book a flight before Friday.
+	- target expression: book a flight
+	- meaning: book a plane ticket
+	- multiple choice: book a flight
+	
+- Contextual
+	- topic: At the restaurant
+	- text: Could we have a table for two, please?
+	- context: looking for a table
+	
+- Functional
+	- topic: Giving advice
+	- text: You should get some rest.
+	- function: direct advice
+	
+	
+	
+Prompt za generisanje sirovih rečenica.
+Ako je tip:
+- Grammar: 
+The goal is for each sentence to be a high-quality example of a particular grammatical rule.
+Here, the grammar rule is in the spotlight. The sentences are made so that the student can understand and practice the Present Perfect.
+- Vocabulary:
+The goal is for the sentences to contain useful words and expressions that the student needs to learn.
+Here it does not matter which verb tense is used. It is important that the student learns new expressions through a natural context.
+- Contextual:
+The goal is for the student to learn how to use English in a specific life situation.
+It is important here that the sentences sound natural and represent what someone would actually say in a certain situation, such as a restaurant, airport, job interview...
+
+
+Generisanje Sentence objekta:
+Korisnički inputi za generisanje sirovih rečenica su type i topic, i to su obavezna svojstva svake rečenice - Sentence objekta.
+Ako je type:
+- Grammar onda rečenica (Sentence objekat) mora imat sledeća ostala svojstva:
+	- what it demonstrates
+	- multiple choice
+- Vocabulary: 
+	- target expression
+	- meaning
+	- multiple choice
+- Contextual:
+	- context
+- Functional
+	- function
+
+
+
+
+
+Praktični primeri:
+1. Grammar – gramatičko učenje
+Topic: Present Perfect
+
+Cilj je da svaka rečenica bude kvalitetan primer određenog gramatičkog pravila.
+Rečenica	Šta demonstrira
+I have never visited London.	Životno iskustvo
+She has just finished her homework.	Nedavno završena radnja
+We have lived here for ten years.	Radnja koja traje do sada
+Have you ever tried sushi?	Pitanje o iskustvu
+He hasn't called me yet.	Odrična rečenica sa yet
+
+Ovde je gramatičko pravilo u centru pažnje. Rečenice su napravljene tako da učenik može da razume i uvežba Present Perfect.
+2. Vocabulary – učenje vokabulara
+Topic: Travelling
+
+Cilj je da rečenice sadrže korisne reči i izraze koje učenik treba da nauči.
+Rečenica	Ciljani izraz	Značenje
+We need to book a flight before Friday.	book a flight	rezervisati avionsku kartu
+Please check in at least two hours before departure.	check in	prijaviti se za let
+I forgot to pack my toothbrush.	pack	spakovati
+Our hotel is within walking distance of the beach.	walking distance	udaljenost koja se može preći peške
+She missed her connecting flight in Frankfurt.	connecting flight	povezani let
+
+Ovde nije bitno koje je glagolsko vreme upotrebljeno. Bitno je da učenik nauči nove izraze kroz prirodan kontekst.
+3. Contextual – svakodnevne situacije
+Topic: At the restaurant
+
+Cilj je da učenik nauči kako se engleski koristi u konkretnoj životnoj situaciji.
+Rečenica	Kontekst
+Could we have a table for two, please?	Traženje stola
+I'd like to see the menu, please.	Naručivanje
+Could you recommend something from the menu?	Traženje preporuke
+Excuse me, I think you brought us the wrong order.	Problem sa porudžbinom
+Could we have the bill, please?	Plaćanje
+
+Ovde je važno da rečenice zvuče prirodno i da predstavljaju ono što bi neko zaista rekao u restoranu.
+
+4. Functional – komunikacione funkcije
+Topic: Giving advice
+
+Cilj je da učenik nauči različite načine izražavanja saveta.
+Rečenica	Funkcija / konstrukcija
+You should get some rest.	Direktan savet
+If I were you, I'd talk to your manager.	Davanje saveta kroz hipotetičku situaciju
+You might want to try a different approach.	Blaži, indirektan savet
+Why don't you take a few days off?	Predlog kao savet
+It's worth considering other options.	Neizravan savet
+
+Ovde nije najvažnije gramatičko vreme, već komunikativna namena rečenice.
+
+Poređenje svih pet tipova
+Type	Šta učenik prvenstveno uči?
+grammar	Gramatička pravila
+vocabulary	Reči i izraze
+contextual	Engleski u realnim situacijama
+contrastive	Razlike između sličnih konstrukcija
+functional	Kako da nešto izrazi u komunikaciji
