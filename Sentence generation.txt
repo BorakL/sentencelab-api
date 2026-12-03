@@ -3,14 +3,14 @@ Tipovi rečenica:
 	- topic: Present Perfect
 	- text: I have never visited London
 	- what it demonstrates: life experience
-	- multiple choice: have visited
+	- multiple choice: correct answer (have visited)
 
 - Vocabulary:
 	- topic: Travelling
 	- text: We need to book a flight before Friday.
 	- target expression: book a flight
 	- meaning: book a plane ticket
-	- multiple choice: book a flight
+	- multiple choice: correct answer (book a flight)
 	
 - Contextual
 	- topic: At the restaurant
@@ -23,18 +23,44 @@ Tipovi rečenica:
 	- function: direct advice
 	
 	
-	
-Prompt za generisanje sirovih rečenica.
+Hajde da napravimo prompt funkciju za kreiranje prompta za generisanje sirovih rečenica.
+Korisnički inputi za generisanje sirovih rečenica su: 
+- tip rečenice (može biti grammar, vocabulary, contextual, functional)
+- topic (na primer "Present Simple" ako je tip grammar, ili "At the airport" za tip contextual, ili vocabulary)
+- level (može biti od A1 do C2)
+- složenost rečenice (ispravi me ako znaš bolji naziv, na primer prosta, složena)
+- broj rečenica
+
+parametri level i složenost rečenice mogu imati višestruki izbor, na primer generiši mi rečenice od nivoa A2 do B1
+Ostali parametri moraju imati samo jednu vrednost.
+
+Primer prompt za generisanje sirovih rečenica.
+
+Prompt za tip
 Ako je tip:
 - Grammar: 
 The goal is for each sentence to be a high-quality example of a particular grammatical rule.
-Here, the grammar rule is in the spotlight. The sentences are made so that the student can understand and practice the Present Perfect.
+Here, the grammar rule is in the spotlight. The sentences are made so that the student can understand and practice grammatical rule.
 - Vocabulary:
 The goal is for the sentences to contain useful words and expressions that the student needs to learn.
 Here it does not matter which verb tense is used. It is important that the student learns new expressions through a natural context.
 - Contextual:
 The goal is for the student to learn how to use English in a specific life situation.
 It is important here that the sentences sound natural and represent what someone would actually say in a certain situation, such as a restaurant, airport, job interview...
+- Functional
+
+Prompt za level
+Ako je level:
+- A1
+- A2
+...
+- C1
+
+Prompt za složenost
+Složenost rečenice takođe može da ima neki prompt
+
+Dakle, funkcija za prompt treba da obuhvata ove delove za tip, level i složenost. Ovo što sam ti napisao za grammar, vocabulary i contextual proveri i ako treba izmeni (proširi ako hoćeš). Gde fali prompt ti mi predloži neki.
+Mislim da nam za topic ne treba nikakav prompt, kao ni za broj rečenica, ali bi mogli da uvedemo neki korisnički prompt za određene specifičnosti. Reci šta misliš o tome i daj mi primer za builRawSentenceTopic funkciju.
 
 
 Generisanje Sentence objekta:

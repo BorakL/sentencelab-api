@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
-import {  LEVEL_TYPES } from "../../types/sharedTypes.js";
-import { SENTENCE_TYPES, TENSE_TYPES } from "../../types/grammarTypes.js";
+import { CEFR_LEVELS } from "../../types/sharedTypes.js";
+import { SENTENCE_COMPLEXITY, SENTENCE_TYPES, TENSE_TYPES } from "../../types/grammarTypes.js";
 import { adverbialSchema, multipleChoiceSchema, sentenceExpressionSchema } from "./sentenceSubschemas.js";
 import type { ISentenceDoc, ISentenceModel } from "./sentenceTypes.js";
 
@@ -16,16 +16,21 @@ const sentenceSchema = new mongoose.Schema({
         required: true,
         trim: true
     },
+    type: {
+        type: String,
+        required: true,
+        enum: SENTENCE_TYPES,
+    },
     level: {
         type: String,
         required: true,
-        enum: LEVEL_TYPES,
+        enum: CEFR_LEVELS
     },
-    sentenceType: {
+    sentenceComplexity: {
         type: String,
         required: true,
         trim: true,
-        enum: SENTENCE_TYPES,
+        enum: SENTENCE_COMPLEXITY,
     },
     primaryTense: {
         type: String,

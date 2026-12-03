@@ -1,11 +1,10 @@
-export const SENTENCE_TYPES = [
+export const SENTENCE_COMPLEXITY = [
   "simple",
-  "expanded-simple",
   "compound",
   "complex",
   "compound-complex"
 ] as const;
-export type sentenceType = (typeof SENTENCE_TYPES)[number];
+export type SentenceComplexityType = (typeof SENTENCE_COMPLEXITY)[number];
 
 export const TENSE_TYPES = [
   "present-simple",
@@ -52,3 +51,12 @@ export const SENTENCE_TRANSFORMATION_TYPES = [
     "keyword-transformation"
 ] as const;
 export type SentenceTransformationType = (typeof SENTENCE_TRANSFORMATION_TYPES)[number];
+
+
+export const SENTENCE_TYPES = [
+  "grammar",
+  "vocabulary",
+  "contextual",
+  "functional"
+] as const;
+export type SentenceType = (typeof SENTENCE_TYPES)[number];

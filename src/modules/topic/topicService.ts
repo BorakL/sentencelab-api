@@ -6,6 +6,7 @@ import CategoryRepository from "../category/categoryRepository.js";
 import { NotFoundError } from "../../errors/notFoundError.js";
 import { topicCreateParamsSchema } from "../../models/topic/topicZodSchemas.js";
 import { generateTopic } from "../../generation/generators/topicGenerator.js";
+import { topicGenerationParamsSchema } from "../../generation/schemas/topicZodSchema.js";
 
 class TopicService {
     private repository:TopicRepository;
@@ -14,7 +15,7 @@ class TopicService {
     }
 
     async createTopic(params: ITopicInputParams){
-        // 1. Pronalazimo kategoriju
+        // 1. Retrieve the category
         const categoryRepository = new CategoryRepository()
         const categoryService = new CategoryService(categoryRepository)
         const category = await categoryService.getCategoryById(
@@ -24,19 +25,22 @@ class TopicService {
             throw new NotFoundError("Category not found.");
         }
 
-        // 2. Generišemo Topic pomoću AI-ja
-        const generatedTopic = await generateTopic({
+        // 2. Validate AI generation parameters
+        const validatedParams = topicGenerationParamsSchema.parse({
             categoryTitle: category.title,
             topicTitle: params.topicTitle
-        });
+        })
 
-        // 3. Validiramo AI rezultat
+        // 3. Generate topic content
+        const generatedTopic = await generateTopic(validatedParams);
+
+        // 4. Validate topic data before database insertion
         const validatedData = topicCreateParamsSchema.parse({
             ...generatedTopic,
             categoryId: params.categoryId
         });
 
-        // 4. Čuvamo dokument
+        // 5. Create the topic document
         return await this.repository.createOne(validatedData);
     }
 

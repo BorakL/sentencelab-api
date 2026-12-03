@@ -1,21 +1,12 @@
-import { z } from "zod";
-import type { ITopicGenerationParams } from "../../models/topic/topicTypes.js";
+import type {  } from "../../models/topic/topicTypes.js";
 import geminiClient from "../../ai/geminiClient.js";
 import { buildTopicPrompt } from "../prompts/topicPrompt.js";
+import { topicAIOutputSchema } from "../schemas/topicZodSchema.js";
+import type { ItopicGenerationParams } from "../types/topicTypes.js";
 
 
-/////////////// AI RESPONSE SCHEMA ///////////////
 
-const topicGenerationResponseSchema = z.object({
-    summary: z.string().trim().min(1),
-    explanation: z.string().trim().min(1),
-    generationPrompt: z.string().trim().min(1)
-});
-
-
-/////////////// GENERATOR ///////////////
-
-export const generateTopic = async (params: ITopicGenerationParams) => {
+export const generateTopic = async (params: ItopicGenerationParams) => {
 
     // 1. Build prompt
     const prompt = buildTopicPrompt(params);
@@ -33,7 +24,7 @@ export const generateTopic = async (params: ITopicGenerationParams) => {
     }
 
     // 4. Validate AI response
-    const validatedResponse = topicGenerationResponseSchema.parse(parsedResponse);
+    const validatedResponse = topicAIOutputSchema.parse(parsedResponse);
 
     // 5. Return generated topic data
     return {

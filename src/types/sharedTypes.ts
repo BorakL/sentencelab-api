@@ -1,4 +1,4 @@
-export const LEVEL_TYPES = [
+export const CEFR_LEVELS = [
     "A1",
     "A2",
     "B1",
@@ -6,7 +6,7 @@ export const LEVEL_TYPES = [
     "C1",
     "C2"
 ] as const;
-export type LevelType = (typeof LEVEL_TYPES)[number];
+export type LevelType = (typeof CEFR_LEVELS)[number];
 
 
 export interface IBaseQuery {

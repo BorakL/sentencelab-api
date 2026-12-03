@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { ADVERBIAL_TYPES, EXPRESSION_TYPES, SENTENCE_TYPES, TENSE_TYPES } from "../../types/grammarTypes.js";
-import { LEVEL_TYPES } from "../../types/sharedTypes.js";
+import { ADVERBIAL_TYPES, EXPRESSION_TYPES, SENTENCE_COMPLEXITY, SENTENCE_TYPES, TENSE_TYPES } from "../../types/grammarTypes.js";
+import { CEFR_LEVELS } from "../../types/sharedTypes.js";
 
 
 /////////////// SUBSCHEMAS ///////////////
@@ -34,8 +34,9 @@ export const multipleChoiceZodSchema = z.object({
 export const sentenceZodSchema = z.object({
     text: z.string(),
     topic: z.string(),
-    level: z.enum(LEVEL_TYPES),
-    sentenceType: z.enum(SENTENCE_TYPES),
+    type: z.enum(SENTENCE_TYPES),
+    level: z.enum(CEFR_LEVELS),
+    sentenceComplexity: z.enum(SENTENCE_COMPLEXITY),
 
     primaryTense: z.enum(TENSE_TYPES),
     otherTenses: z.array(z.enum(TENSE_TYPES)),

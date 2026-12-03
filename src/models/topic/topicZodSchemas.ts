@@ -55,10 +55,3 @@ export const topicInputParamsSchema = z.object({
     categoryId: z.string().regex(/^[0-9a-fA-F]{24}$/, "Invalid category ID"),
     topicTitle: z.string().trim().min(1)
 });
-
-
-/////////////// GENERATION PARAMS SCHEMAS ///////////////
-export const topicGenerationParamsSchema = z.object({
-    categoryTitle: z.string().trim().min(1),
-    topicTitle: z.string().trim().min(1)
-});

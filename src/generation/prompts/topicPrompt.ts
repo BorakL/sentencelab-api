@@ -1,19 +1,17 @@
-import type { ITopicGenerationParams } from "../../models/topic/topicTypes.js";
+import type {  } from "../../models/topic/topicTypes.js";
+import type { ItopicGenerationParams } from "../types/topicTypes.js";
 
-export const buildTopicPrompt = ({
-    categoryTitle,
-    topicTitle
-}: ITopicGenerationParams): string => {
+export const buildTopicPrompt = (params: ItopicGenerationParams): string => {
     return `
 You are an expert English language teacher and educational content designer.
 
 Your task is to create a learning topic for an English language learning application.
 
 CATEGORY:
-${categoryTitle}
+${params.categoryTitle}
 
 TOPIC:
-${topicTitle}
+${params.topicTitle}
 
 GENERATION REQUIREMENTS:
 
@@ -44,7 +42,7 @@ OUTPUT FORMAT:
 Return only valid JSON using exactly this structure:
 
 {
-    "title": "${topicTitle}",
+    "title": "${params.topicTitle}",
     "summary": "A short summary of the topic.",
     "explanation": "A detailed explanation of the topic.",
     "generationPrompt": "Instructions for generating relevant English sentences.",
