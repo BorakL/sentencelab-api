@@ -44,6 +44,8 @@
     "rootDir": "./src",
     "outDir": "./dist",
     "esModuleInterop": true,
+    
+    "allowSyntheticDefaultImports": true
   },
   "include": ["src"]
 }

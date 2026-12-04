@@ -1,12 +1,12 @@
 import type {  } from "../../models/topic/topicTypes.js";
 import geminiClient from "../../ai/geminiClient.js";
 import { buildTopicPrompt } from "../prompts/topicPrompt.js";
-import { topicAIOutputSchema } from "../schemas/topicZodSchema.js";
-import type { ItopicGenerationParams } from "../types/topicTypes.js";
+import { topicAIOutputSchema } from "../schemas/topicZodSchemas.js";
+import type { ITopicGenerationParams } from "../types/topicTypes.js";
 
 
 
-export const generateTopic = async (params: ItopicGenerationParams) => {
+export const generateTopic = async (params: ITopicGenerationParams) => {
 
     // 1. Build prompt
     const prompt = buildTopicPrompt(params);

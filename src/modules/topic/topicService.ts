@@ -6,7 +6,7 @@ import CategoryRepository from "../category/categoryRepository.js";
 import { NotFoundError } from "../../errors/notFoundError.js";
 import { topicCreateParamsSchema } from "../../models/topic/topicZodSchemas.js";
 import { generateTopic } from "../../generation/generators/topicGenerator.js";
-import { topicGenerationParamsSchema } from "../../generation/schemas/topicZodSchema.js";
+import { topicGenerationParamsSchema } from "../../generation/schemas/topicZodSchemas.js";
 
 class TopicService {
     private repository:TopicRepository;

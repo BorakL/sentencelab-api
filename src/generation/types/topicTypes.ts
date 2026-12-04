@@ -1,7 +1,7 @@
 import type z from "zod";
-import type { topicAIOutputSchema, topicGenerationParamsSchema } from "../schemas/topicZodSchema.js";
+import type { topicAIOutputSchema, topicGenerationParamsSchema } from "../schemas/topicZodSchemas.js";
 
-export interface ItopicGenerationParams extends z.infer<
+export interface ITopicGenerationParams extends z.infer<
     typeof topicGenerationParamsSchema
 >{}
 

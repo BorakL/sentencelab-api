@@ -1,7 +1,7 @@
 import type {  } from "../../models/topic/topicTypes.js";
-import type { ItopicGenerationParams } from "../types/topicTypes.js";
+import type { ITopicGenerationParams } from "../types/topicTypes.js";
 
-export const buildTopicPrompt = (params: ItopicGenerationParams): string => {
+export const buildTopicPrompt = (params: ITopicGenerationParams): string => {
     return `
 You are an expert English language teacher and educational content designer.
 

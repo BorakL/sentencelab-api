@@ -1,7 +1,7 @@
 import geminiClient from "../../ai/geminiClient.js";
 import type { IRawSentenceGenerationParams } from "../types/rawSentenceTypes.js";
 import { buildRawSentencePrompt } from "../prompts/rawSentencePrompt.js";
-import { rawSentenceAIOutputZodSchema } from "../schemas/sentenceGenerationZodSchemas.js";
+import { rawSentenceAIOutputZodSchema } from "../schemas/rawSentenceZodSchemas.js";
 
 
 export const generateRawSentence = async (params: IRawSentenceGenerationParams) => {

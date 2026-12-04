@@ -24,6 +24,8 @@
   "dependencies": {
     "@google/genai": "^3.6.1",
     "openai": "^7.65.0",
+    "wink-eng-lite-web-model": "^1.8.1",
+    "wink-nlp": "^2.4.0",
     "zod": "^4.6.7"
   }
 }
