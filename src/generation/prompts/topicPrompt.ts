@@ -42,11 +42,9 @@ OUTPUT FORMAT:
 Return only valid JSON using exactly this structure:
 
 {
-    "title": "${params.topicTitle}",
     "summary": "A short summary of the topic.",
     "explanation": "A detailed explanation of the topic.",
-    "generationPrompt": "Instructions for generating relevant English sentences.",
-    "translations": {}
+    "generationPrompt": "Instructions for generating relevant English sentences."
 }
 
 Do not include explanations outside the JSON, Markdown formatting, or additional properties.

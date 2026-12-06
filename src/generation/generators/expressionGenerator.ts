@@ -1,0 +1,31 @@
+import geminiClient from "../../ai/geminiClient.js";
+import { buildExpressionPrompt } from "../prompts/expressionPrompt.js";
+import { expressionAIOutputZodSchema } from "../schemas/expressionZodSchemas.js";
+import type { IExpressionGenerationParams } from "../types/expressionTypes.js";
+
+export const generateExpression = async (params: IExpressionGenerationParams) => {
+
+    // 1. Build prompt
+    const prompt = buildExpressionPrompt(params);
+
+    // 2. Generate AI response
+    const response = await geminiClient.generateText(prompt);
+
+    // 3. Parse JSON response
+    let parsedResponse: unknown;
+
+    try {
+        parsedResponse = JSON.parse(response);
+    } catch {
+        throw new Error("AI returned an invalid JSON response.");
+    }
+
+    // 4. Validate AI response
+    const validatedResponse = expressionAIOutputZodSchema.parse(parsedResponse);
+
+    // 5. Return generated topic data
+    return {
+        data: validatedResponse,
+        metadata: {...params}
+    };
+};

@@ -31,6 +31,11 @@ export const expressionGenerationParamsZodSchema = z.object({
 
 // AI OUTPUT
 
+export const expressionAIOutputItemZodSchema =
+    expressionCreateParamsZodSchema.omit({
+        translations: true
+    });
+
 export const expressionAIOutputZodSchema = z.array(
-    expressionCreateParamsZodSchema
+    expressionAIOutputItemZodSchema
 );
