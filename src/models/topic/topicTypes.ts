@@ -3,16 +3,14 @@ import type { Model, Types, Document } from "mongoose";
 import type { z, infer as ZodInfer } from "zod";
 
 import {
-    topicInputParamsSchema,
-    topicTranslationsSchema,
-    type topicCreateParamsSchema,
-    type topicUpdateParamsSchema
+    topicCreateInputZodSchema,
+    topicTranslationsZodSchema
 } from "./topicZodSchemas.js";
 
 
 /////////////// SUBSCHEMAS TYPES ///////////////
 
-export interface ITopicTranslations extends z.infer<typeof topicTranslationsSchema> {};
+export interface ITopicTranslations extends z.infer<typeof topicTranslationsZodSchema> {};
 
 /////////////// MAIN (SCHEMA) INTERFACE ///////////////
 
@@ -29,15 +27,11 @@ export interface ITopic {
 /////////////// DOCUMENT, MODEL INTERFACES ///////////////
 
 export interface ITopicDoc extends ITopic, Document {}
-
 export interface ITopicModel extends Model<ITopicDoc> {}
 
 
 /////////////// PARAMS TYPES ///////////////
 
-export interface ITopicCreateParams extends z.infer<typeof topicCreateParamsSchema> {};
-export interface ITopicUpdateParams extends z.infer<typeof topicUpdateParamsSchema> {};
+export interface ITopicCreateInput extends z.infer<typeof topicCreateInputZodSchema> {};
 
-/////////////// INPUT PARAMS ///////////////
-
-export interface ITopicInputParams extends z.infer<typeof topicInputParamsSchema> {};
+/////////////// QUERY PARAMS ///////////////

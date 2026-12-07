@@ -1,5 +1,5 @@
 import type { QueryFilter } from "mongoose";
-import type { ICategory, ICategoryCreateParams, ICategoryUpdateParams } from "../../models/category/categoryTypes.js";
+import type { ICategory } from "../../models/category/categoryTypes.js";
 import type CategoryRepository from "./categoryRepository.js";
 
 class CategoryService {
@@ -9,7 +9,7 @@ class CategoryService {
         this.repository = repository;
     }
     
-    async createCategory(data: ICategoryCreateParams){
+    async createCategory(data: ICategory){
         return await this.repository.createOne(data)
     }
 
@@ -32,7 +32,7 @@ class CategoryService {
         });
     }
 
-    async updateCategory(id:string, data:Partial<ICategoryUpdateParams>){
+    async updateCategory(id:string, data:Partial<ICategory>){
         return await this.repository.updateById(id,data);
     }
 

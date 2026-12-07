@@ -1,12 +1,12 @@
 import type { QueryFilter } from "mongoose";
-import type { ITopic, ITopicInputParams, ITopicUpdateParams } from "../../models/topic/topicTypes.js";
+import type { ITopic, ITopicCreateInput } from "../../models/topic/topicTypes.js";
 import type TopicRepository from "./topicRepository.js";
 import CategoryService from "../category/categoryService.js";
 import CategoryRepository from "../category/categoryRepository.js";
 import { NotFoundError } from "../../errors/notFoundError.js";
-import { topicCreateParamsSchema } from "../../models/topic/topicZodSchemas.js";
+import { topicCreateInputZodSchema, topicZodSchema } from "../../models/topic/topicZodSchemas.js";
 import { generateTopic } from "../../generation/generators/topicGenerator.js";
-import { topicGenerationParamsSchema } from "../../generation/schemas/topicZodSchemas.js";
+import { topicGenerationInputZodSchema } from "../../generation/schemas/topicZodSchemas.js";
 
 class TopicService {
     private repository:TopicRepository;
@@ -14,33 +14,37 @@ class TopicService {
         this.repository = repository
     }
 
-    async createTopic(params: ITopicInputParams){
-        // 1. Retrieve the category
+    async createTopic(params: ITopicCreateInput){
+        // 1. Validate creation parameters
+        const validatedParams = topicCreateInputZodSchema.parse(params)
+
+        // 2. Retrieve the category
         const categoryRepository = new CategoryRepository()
         const categoryService = new CategoryService(categoryRepository)
         const category = await categoryService.getCategoryById(
-            params.categoryId
+            validatedParams.categoryId
         );
         if (!category) {
             throw new NotFoundError("Category not found.");
         }
 
-        // 2. Validate AI generation parameters
-        const validatedParams = topicGenerationParamsSchema.parse({
+        // 3. Validate AI generation parameters
+        const validatedGenerationParams = topicGenerationInputZodSchema.parse({
             categoryTitle: category.title,
-            topicTitle: params.topicTitle
+            topicTitle: validatedParams.topicTitle
         })
 
-        // 3. Generate topic content
-        const generatedTopic = await generateTopic(validatedParams);
+        // 4. Generate topic content
+        const generatedTopic = await generateTopic(validatedGenerationParams);
 
-        // 4. Validate topic data before database insertion
-        const validatedData = topicCreateParamsSchema.parse({
+        // 5. Validate topic data before database insertion
+        const validatedData = topicZodSchema.parse({
             ...generatedTopic,
-            categoryId: params.categoryId
+            categoryId: validatedParams.categoryId,
+            title: validatedParams.topicTitle
         });
 
-        // 5. Create the topic document
+        // 6. Create the topic document
         return await this.repository.createOne(validatedData);
     }
 
@@ -67,7 +71,7 @@ class TopicService {
     }
 
 
-    async updateTopic(id:string, data: Partial<ITopicUpdateParams>){
+    async updateTopic(id:string, data: Partial<ITopic>){
         return await this.repository.updateById(id, data)
     }
 

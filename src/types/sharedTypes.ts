@@ -8,6 +8,12 @@ export const CEFR_LEVELS = [
 ] as const;
 export type LevelType = (typeof CEFR_LEVELS)[number];
 
+export const AREAS = [
+    "GRAMMAR",
+    "VOCABULARY",
+    "CONVERSATION"
+] as const;
+export type AreaType = (typeof AREAS)[number];
 
 export interface IBaseQuery {
     page?: number;

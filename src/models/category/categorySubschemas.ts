@@ -10,6 +10,11 @@ export const categoryTranslationsSchema = new mongoose.Schema({
         type: String,
         required: true,
         trim: true
+    },
+    area: {
+        type: String,
+        required: true,
+        trim: true
     }
 },
 {
