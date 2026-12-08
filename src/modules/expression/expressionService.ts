@@ -20,7 +20,7 @@ class ExpressionService {
         return await this.repository.findMany(filter);
     }
 
-    async getPaginateExpressions(
+    async getPaginatedExpressions(
         filter: QueryFilter<IExpression>,
         page = 1,
         limit = 10

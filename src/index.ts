@@ -5,6 +5,7 @@ import expressionRoutes from "./modules/expression/expressionRoutes.js";
 import sentenceRoutes from "./modules/sentence/sentenceRoutes.js";
 import sentenceTransformationRoutes from "./modules/sentenceTransformation/sentenceTransformationRoutes.js";
 import topicRoutes from "./modules/topic/topicRoutes.js";
+import rawExpressionsRoutes from "./modules/rawExpression/rawExpressionRoutes.js";
 
 const app = express();
 
@@ -18,6 +19,7 @@ app.use("/api/expressions", expressionRoutes);
 app.use("/api/sentences", sentenceRoutes);
 app.use("/api/sentenceTransformations", sentenceTransformationRoutes);
 app.use("/api/topics", topicRoutes);
+app.use("/api/rawExpressions", rawExpressionsRoutes)
 
 // 404 handler
 app.use((req, res) => {

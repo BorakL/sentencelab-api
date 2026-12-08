@@ -15,6 +15,12 @@ export const AREAS = [
 ] as const;
 export type AreaType = (typeof AREAS)[number];
 
+export const ENGLISH_LETTERS = [
+    ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+] as const;
+
+export type EnglishLetter = typeof ENGLISH_LETTERS[number];
+
 export interface IBaseQuery {
     page?: number;
     limit?: number;

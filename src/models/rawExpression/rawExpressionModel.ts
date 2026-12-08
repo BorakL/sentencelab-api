@@ -1,0 +1,37 @@
+import mongoose from "mongoose";
+import { EXPRESSION_TYPES } from "../../types/grammarTypes.js";
+import { ENGLISH_LETTERS } from "../../types/sharedTypes.js";
+import type { IRawExpressionDoc, IRawExpressionModel } from "./rawExpressionTypes.js";
+
+const rawExpressionItemSchema = new mongoose.Schema({
+    text: {
+        type: String,
+        required: true,
+        trim: true
+    },
+    processed: {
+        type: Boolean,
+        required: true
+    }
+})
+
+const rawExpressionSchema = new mongoose.Schema<IRawExpressionDoc>({
+    type: {
+        type: String,
+        enum: EXPRESSION_TYPES,
+        required: true
+    },
+    letter: {
+        type: String,
+        enum: ENGLISH_LETTERS,
+        required: true
+    },
+    content: {
+        type: [rawExpressionItemSchema],
+        required: true
+    }
+})
+
+const RawExpressionModel = mongoose.model<IRawExpressionDoc,IRawExpressionModel>("Expression", rawExpressionSchema);
+
+export default RawExpressionModel;

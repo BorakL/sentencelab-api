@@ -49,7 +49,7 @@ class ExpressionController{
         try{
             const page = Number(req.query.page) || 1;
             const limit = Number(req.query.limit) || 10;
-            const expressions = await this.service.getPaginateExpressions({},page,limit);
+            const expressions = await this.service.getPaginatedExpressions({},page,limit);
             res.status(200).json({
                 success: true,
                 data: expressions
