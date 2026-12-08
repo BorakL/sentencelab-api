@@ -3,6 +3,7 @@ import mongoose from "mongoose";
 import { EXPRESSION_TYPES } from "../../types/grammarTypes.js";
 import type { IExpressionDoc, IExpressionModel } from "./expressionTypes.js";
 import { expressionTranslationSchema } from "./expressionSubschemas.js";
+import slugify from "slugify";
 
 
 const expressionSchema = new mongoose.Schema<IExpressionDoc>(
@@ -27,6 +28,11 @@ const expressionSchema = new mongoose.Schema<IExpressionDoc>(
       required: true,
       trim: true
     },
+    slug: {
+      type: String,
+      required: true,
+      trim: true
+    },
     translations: {
       type: Map,
       of: expressionTranslationSchema,
@@ -38,12 +44,17 @@ const expressionSchema = new mongoose.Schema<IExpressionDoc>(
   }
 );
 
-
 // Sprečavanje duplikata
 expressionSchema.index(
   { normalizedText: 1, type: 1 },
   { unique: true }
 );
+
+expressionSchema.pre("validate", async function(){
+      if(this.isNew || this.isModified("text")){
+          this.slug = slugify(this.text, {lower: true, strict: true});
+      }
+})
 
 
 const ExpressionModel = mongoose.model<IExpressionDoc,IExpressionModel>("Expression", expressionSchema);

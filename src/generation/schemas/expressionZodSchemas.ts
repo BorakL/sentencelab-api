@@ -1,12 +1,11 @@
 import { z } from "zod";
 import { EXPRESSION_TYPES } from "../../types/grammarTypes.js";
 import { CEFR_LEVELS } from "../../types/sharedTypes.js";
-import { expressionCreateParamsZodSchema } from "../../models/expression/expressionZodShemas.js";
 
 // GENERATION PARAMS
 
-export const expressionGenerationParamsZodSchema = z.object({
-    types: z.array(z.enum(EXPRESSION_TYPES)).min(1),
+export const expressionGenerationInputZodSchema = z.object({
+    type: z.enum(EXPRESSION_TYPES),
 
     level: z.object({
         min: z.enum(CEFR_LEVELS),
@@ -29,13 +28,24 @@ export const expressionGenerationParamsZodSchema = z.object({
 });
 
 
-// AI OUTPUT
+export const generatedExpressionMeaningZodSchema = z.object({
+    meaning: z.string().trim().min(1),
 
-export const expressionAIOutputItemZodSchema =
-    expressionCreateParamsZodSchema.omit({
-        translations: true
-    });
+    examples: z.array(
+        z.string().trim().min(1)
+    ).min(1).max(3)
+});
 
-export const expressionAIOutputZodSchema = z.array(
-    expressionAIOutputItemZodSchema
+export const generatedExpressionZodSchema = z.object({
+    text: z.string().trim().min(1),
+
+    description: z.string().trim().min(1),
+
+    meanings: z.array(
+        generatedExpressionMeaningZodSchema
+    ).min(1)
+});
+
+export const expressionGenerationOutputZodSchema = z.array(
+    generatedExpressionZodSchema
 );

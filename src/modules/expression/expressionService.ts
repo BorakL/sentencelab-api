@@ -1,7 +1,6 @@
 import type { QueryFilter } from "mongoose";
-import type { IExpression, IExpressionCreateParams } from "../../models/expression/expressionTypes.js";
+import type { IExpression } from "../../models/expression/expressionTypes.js";
 import type ExpressionRepository from "./expressionRepository.js";
-import type { ICategoryUpdateParams } from "../../models/category/categoryTypes.js";
 
 class ExpressionService {
     private repository: ExpressionRepository;
@@ -9,7 +8,7 @@ class ExpressionService {
         this.repository = repository;
     }
 
-    async createExpression(data: IExpressionCreateParams){
+    async createExpression(data: IExpression){
         return await this.repository.createOne(data)
     }
 
@@ -32,7 +31,7 @@ class ExpressionService {
         })
     }
 
-    async updateExpression(id:string, data: Partial<ICategoryUpdateParams>){
+    async updateExpression(id:string, data: Partial<IExpression>){
         return await this.repository.updateById(id, data)
     }
 

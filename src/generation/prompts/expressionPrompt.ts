@@ -1,74 +1,134 @@
-import type { IExpressionGenerationParams } from "../types/expressionTypes.js";
+import type { IExpressionGenerationInput } from "../types/expressionTypes.js";
 
-export function buildExpressionPrompt(
-    params: IExpressionGenerationParams
-): string {
 
-    const types = params.types
-        .map(type => `- ${type}`)
-        .join("\n");
+export function buildExpressionPrompt(params: IExpressionGenerationInput): string {
 
     return `
-    You are an expert English language teacher and vocabulary specialist.
+You are an expert English language teacher and vocabulary content creator.
 
-    Your task is to generate English expressions for an English learning application.
+Your task is to generate English expressions for language learners based on the provided parameters.
 
-    ## GENERATION REQUIREMENTS
+GENERATION PARAMETERS:
 
-    Expression types:
-    ${types}
+- Expression type: ${params.type}
+- Minimum CEFR level: ${params.level.min}
+- Maximum CEFR level: ${params.level.max}
+- Number of expressions: ${params.countPerType}
+- Additional instructions: ${params.customInstructions || "None"}
 
-    CEFR level range:
-    - Minimum level: ${params.level.min}
-    - Maximum level: ${params.level.max}
+GENERAL REQUIREMENTS:
 
-    Number of expressions:
-    - Generate exactly ${params.countPerType} expressions for EACH selected expression type.
-    - Total number of expressions: ${params.countPerType * params.types.length}.
+1. Generate exactly ${params.countPerType} unique expressions.
+2. Every expression must belong to the requested type: "${params.type}".
+3. Select expressions appropriate for the specified CEFR level range.
+4. Generate expressions that are natural, commonly used in modern English.
+5. Prioritize practical expressions that learners can use in everyday communication.
+6. Avoid rare, outdated, unnatural or overly formal expressions.
+7. Do not generate duplicate expressions or expressions with nearly identical meanings.
+8. Distribute the difficulty reasonably across the requested CEFR level range.
+9. Do not include translations into any language.
 
-    ## EXPRESSION GUIDELINES
+TYPE-SPECIFIC REQUIREMENTS:
 
-    1. Generate authentic English expressions commonly used by native speakers.
-    2. Every expression must belong to one of the requested expression types.
-    3. Use the dictionary form of each expression.
-    4. Do not generate conjugated or inflected forms when a base form exists.
-    5. Expressions must be appropriate for the specified CEFR level range.
-    6. Avoid rare, outdated, unnatural, or artificially constructed expressions.
-    7. Generate unique expressions. Do not repeat the same expression.
-    8. Prefer useful expressions that learners can apply in real-life communication.
+- phrasal-verb:
+  Generate commonly used English phrasal verbs.
+  Include different meanings when a phrasal verb has multiple common uses.
 
-    ## EXPRESSION TYPES
+- idiom:
+  Generate established English idioms with figurative meanings.
+  Prioritize idioms that are useful in everyday communication.
 
-    - phrasal-verb: A verb combined with a particle or preposition, such as "give up" or "look after".
-    - idiom: A fixed expression whose meaning cannot always be understood from its individual words, such as "break the ice".
-    - collocation: A natural combination of words that frequently occur together, such as "make a decision".
-    - useful-expression: A practical phrase used in everyday conversations or specific communication situations, such as "as far as I know".
+- collocation:
+  Generate natural combinations of words that frequently occur together.
+  Prioritize common and useful word combinations.
+  Make sure each collocation represents a natural English word combination.
 
-    ## MEANING
+- useful-expression:
+  Generate practical expressions used in everyday conversations and real-life situations.
+  Include expressions that help learners communicate naturally in different contexts.
 
-    For each expression:
+CONTENT REQUIREMENTS:
 
-    - Provide a clear, concise, and accurate definition in English.
-    - Explain the actual meaning of the complete expression.
-    - Avoid literal explanations when the expression has a figurative meaning.
-    - Make the definition understandable to English learners.
+Each generated expression must contain the following fields:
 
-    ## OUTPUT RULES
+1. text:
+   - The expression itself.
+   - Use its standard dictionary form.
+   - Do not include explanations or translations.
 
-    Return ONLY a valid JSON array.
+2. description:
+   - Write a short introduction explaining the general use and context of the expression.
+   - Use one or two natural English sentences.
+   - Mention the expression naturally.
+   - Do not simply repeat one of its individual meanings.
 
-    Each array item must contain exactly these fields:
-    - text
-    - type
-    - meaning
+3. meanings:
+   - Include all important and commonly used meanings of the expression.
+   - Each meaning must represent a distinct meaning or usage.
+   - Explain each meaning in one clear and concise English sentence.
+   - Avoid duplicate or overlapping meanings.
+   - Do not invent additional meanings just to increase the number of entries.
+   - Include at least one meaning.
 
-    Do not include normalizedText. It will be generated by the application.
-    Do not include translations. Translations will be handled separately by the application.
-    Do not include CEFR level information in the output.
-    Do not include markdown formatting, explanations, comments, or any text outside the JSON array.
+4. examples:
+   - Provide 2 or 3 examples for each meaning.
+   - Every example must clearly demonstrate the specific meaning it belongs to.
+   - Use natural, grammatically correct English.
+   - Prefer realistic everyday situations and contexts.
+   - Vary sentence structures and vocabulary.
+   - Use grammar and vocabulary appropriate for the specified CEFR level.
+   - Avoid examples that are too similar to one another.
+   - Do not include translations.
 
-    ## ADDITIONAL INSTRUCTIONS
-    
-    ${params.customInstructions?.trim() || "None."}
-    `;
+CEFR LEVEL REQUIREMENTS:
+
+- A1-A2: Use simple vocabulary, basic grammar and familiar everyday situations.
+- B1-B2: Use more varied vocabulary, common idiomatic language and moderately complex sentence structures.
+- C1-C2: Include advanced vocabulary, nuanced meanings and more sophisticated usage where appropriate.
+
+When the requested level range includes multiple CEFR levels, vary the difficulty of the generated expressions and their examples accordingly.
+
+ADDITIONAL INSTRUCTIONS:
+
+${params.customInstructions?.trim() || "None"}
+
+OUTPUT FORMAT:
+
+Return ONLY a valid JSON array.
+
+Each array item must follow this exact structure:
+
+[
+  {
+    "text": "get out",
+    "description": "The phrasal verb 'get out' has several meanings depending on the context.",
+    "meanings": [
+      {
+        "meaning": "To leave a place or exit from somewhere.",
+        "examples": [
+          "Get out of the car. It's dangerous to stay here.",
+          "I usually get out of the house around 8 a.m."
+        ]
+      },
+      {
+        "meaning": "To escape from a difficult or unpleasant situation.",
+        "examples": [
+          "He managed to get out of a difficult situation.",
+          "I need to get out of this relationship."
+        ]
+      }
+    ]
+  }
+]
+
+IMPORTANT OUTPUT RULES:
+
+- Return exactly ${params.countPerType} expression objects.
+- Return a JSON array, not an object containing the array.
+- Do not include the expression type in the output.
+- Do not include normalizedText, translations or any additional fields.
+- Do not include Markdown, code fences, comments or explanations outside the JSON.
+- Ensure all JSON strings are properly escaped.
+- Follow the requested expression type and CEFR level range strictly.
+`;
 }

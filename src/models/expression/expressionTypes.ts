@@ -4,13 +4,8 @@ import type { z } from "zod";
 
 import {
     expressionTranslationZodSchema,
-    expressionZodSchema,
-    expressionCreateParamsZodSchema,
-    expressionUpdateParamsZodSchema
+    expressionZodSchema
 } from "./expressionZodShemas.js";
-
-
-/////////////// GENERATION INTERFACES ///////////////
 
 
 /////////////// SUBSCHEMAS INTERFACES ///////////////
@@ -33,16 +28,6 @@ export interface IExpressionDoc extends IExpression, Document {}
 
 export interface IExpressionModel extends Model<IExpressionDoc> {}
 
-
-/////////////// PARAMS INTERFACES ///////////////
-
-export interface IExpressionCreateParams extends z.infer<
-    typeof expressionCreateParamsZodSchema
-> {}
-
-export interface IExpressionUpdateParams extends z.infer<
-    typeof expressionUpdateParamsZodSchema
-> {}
 
 
 /////////////// QUERY INTERFACES ///////////////

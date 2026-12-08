@@ -1,10 +1,10 @@
 import type z from "zod";
-import type { expressionAIOutputZodSchema, expressionGenerationParamsZodSchema } from "../schemas/expressionZodSchemas.js";
+import type { expressionGenerationInputZodSchema, expressionGenerationOutputZodSchema } from "../schemas/expressionZodSchemas.js";
 
-export interface IExpressionGenerationParams extends z.infer<
-    typeof expressionGenerationParamsZodSchema
+export interface IExpressionGenerationInput extends z.infer<
+    typeof expressionGenerationInputZodSchema
 >{}
 
-export interface IExpressionAIOutput extends z.infer<
-    typeof expressionAIOutputZodSchema
+export interface IExpressionGenerationOutput extends z.infer<
+    typeof expressionGenerationOutputZodSchema
 >{}

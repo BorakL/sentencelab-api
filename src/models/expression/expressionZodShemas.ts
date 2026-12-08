@@ -16,27 +16,12 @@ export const expressionTranslationZodSchema = z.object({
 
 export const expressionZodSchema = z.object({
     text: z.string(),
-    normalizedText: z.string(),
+    normalizedText: z.string().optional(),
     type: z.enum(EXPRESSION_TYPES),
     meaning: z.string(),
+    slug: z.string().optional(),
     translations: z.record(
         z.string(),
         expressionTranslationZodSchema
-    )
+    ).default({})
 });
-
-
-/////////////// PARAMS SCHEMAS ///////////////
-
-export const expressionCreateParamsZodSchema = expressionZodSchema
-    .omit({normalizedText: true})
-    .extend({ 
-        translations: expressionZodSchema.shape.translations.default({}) 
-    });
-
-export const expressionUpdateParamsZodSchema = expressionCreateParamsZodSchema
-    .partial()
-    .refine(
-        data => Object.keys(data).length > 0,
-        "At least one field must be provided"
-    );
