@@ -41,7 +41,7 @@ export const rawSentenceGenerationParamsZodSchema = z.object({
 
 /////////////// RAW SENTENCE OUTPUT SCHEMA ///////////////
 
-export const rawSentenceAIOutputZodSchema = z.object({
+export const rawSentenceGenerationOutputZodSchema = z.object({
     sentences: z.array(
         z.string().trim().min(1)
     ).min(1)

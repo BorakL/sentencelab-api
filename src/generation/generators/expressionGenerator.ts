@@ -1,9 +1,9 @@
 import geminiClient from "../../ai/geminiClient.js";
 import { buildExpressionPrompt } from "../prompts/expressionPrompt.js";
-import { expressionAIOutputZodSchema } from "../schemas/expressionZodSchemas.js";
-import type { IExpressionGenerationParams } from "../types/expressionTypes.js";
+import { expressionGenerationOutputZodSchema } from "../schemas/expressionZodSchemas.js";
+import type { IExpressionGenerationInput } from "../types/expressionTypes.js";
 
-export const generateExpression = async (params: IExpressionGenerationParams) => {
+export const generateExpression = async (params: IExpressionGenerationInput) => {
 
     // 1. Build prompt
     const prompt = buildExpressionPrompt(params);
@@ -21,7 +21,7 @@ export const generateExpression = async (params: IExpressionGenerationParams) =>
     }
 
     // 4. Validate AI response
-    const validatedResponse = expressionAIOutputZodSchema.parse(parsedResponse);
+    const validatedResponse = expressionGenerationOutputZodSchema.parse(parsedResponse);
 
     // 5. Return generated topic data
     return {

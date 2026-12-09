@@ -10,5 +10,5 @@ export const rawExpressionItemZodSchema = z.object({
 export const rawExpressionZodSchema = z.object({
     type: z.enum(EXPRESSION_TYPES),
     letter: z.enum(ENGLISH_LETTERS),
-    content: z.array(rawExpressionItemZodSchema)
+    rawExpressions: z.array(rawExpressionItemZodSchema)
 })

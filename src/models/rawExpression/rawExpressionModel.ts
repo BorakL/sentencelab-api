@@ -26,12 +26,12 @@ const rawExpressionSchema = new mongoose.Schema<IRawExpressionDoc>({
         enum: ENGLISH_LETTERS,
         required: true
     },
-    content: {
+    rawExpressions: {
         type: [rawExpressionItemSchema],
         required: true
     }
 })
 
-const RawExpressionModel = mongoose.model<IRawExpressionDoc,IRawExpressionModel>("Expression", rawExpressionSchema);
+const RawExpressionModel = mongoose.model<IRawExpressionDoc,IRawExpressionModel>("RawExpression", rawExpressionSchema);
 
 export default RawExpressionModel;

@@ -1,6 +1,6 @@
 import type z from "zod";
 import type { LevelType } from "../../types/sharedTypes.js";
-import type { rawSentenceAIOutputZodSchema, rawSentenceGenerationParamsZodSchema, rawSentenceTopicZodSchema } from "../schemas/rawSentenceZodSchemas.js";
+import type { rawSentenceGenerationOutputZodSchema, rawSentenceGenerationParamsZodSchema, rawSentenceTopicZodSchema } from "../schemas/rawSentenceZodSchemas.js";
 
 // RAW SENTENCE INTERFACES
 export interface IRawSentenceTopic extends z.infer<
@@ -19,5 +19,5 @@ export interface IRawSentenceGenerationParams extends z.infer<
 /////////////// RAW SENTENCE OUTPUT INTERFACES ///////////////
 
 export interface IRawSentenceAIOutput extends z.infer<
-    typeof rawSentenceAIOutputZodSchema
+    typeof rawSentenceGenerationOutputZodSchema
 > {}

@@ -17,9 +17,9 @@ app.use(express.urlencoded({ extended: true }));
 app.use("/api/categories", categoryRoutes);
 app.use("/api/expressions", expressionRoutes);
 app.use("/api/sentences", sentenceRoutes);
-app.use("/api/sentenceTransformations", sentenceTransformationRoutes);
+app.use("/api/sentence-transformations", sentenceTransformationRoutes);
 app.use("/api/topics", topicRoutes);
-app.use("/api/rawExpressions", rawExpressionsRoutes)
+app.use("/api/raw-expressions", rawExpressionsRoutes)
 
 // 404 handler
 app.use((req, res) => {
