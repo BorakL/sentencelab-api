@@ -57,16 +57,8 @@ Each expression should represent a distinct lexical item, not merely a different
 
 Return ONLY a valid JSON array.
 
-Each item must contain exactly one field:
-
-- text
-
 Example:
-[
-    { "text": "give up" },
-    { "text": "get along" },
-    { "text": "grow up" }
-]
+["give up", "get along", "grow up"]
 
 Do not include explanations, meanings, translations, categories, or any additional fields.
 

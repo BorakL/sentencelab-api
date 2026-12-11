@@ -24,8 +24,5 @@ export const generateRawExpression = async (params: IRawExpressionGenerationInpu
     const validatedResponse = rawExpressionGenerationOutputZodSchema.parse(parsedResponse);
 
     // 5. Return generated topic data
-    return {
-        data: validatedResponse,
-        metadata: {...params}
-    };
+    return validatedResponse;
 };

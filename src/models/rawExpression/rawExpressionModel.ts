@@ -13,6 +13,8 @@ const rawExpressionItemSchema = new mongoose.Schema({
         type: Boolean,
         required: true
     }
+},{
+    _id: false
 })
 
 const rawExpressionSchema = new mongoose.Schema<IRawExpressionDoc>({

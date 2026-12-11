@@ -14,8 +14,6 @@ export const rawExpressionGenerationInputZodSchema = z.object({
 
 /////////////// RAW EXPRESSIONS OUTPUT SCHEMA ///////////////
 
-export const rawExpressionGenerationOutputZodSchema = z.object({
-    rawExpressions: z.array(
-        z.object({text: z.string().trim().min(1)})
-    )
-});
+export const rawExpressionGenerationOutputZodSchema = z.array(
+    z.string().trim().min(1)
+);

@@ -12,3 +12,12 @@ export const rawExpressionZodSchema = z.object({
     letter: z.enum(ENGLISH_LETTERS),
     rawExpressions: z.array(rawExpressionItemZodSchema)
 })
+
+/////////////// PARAMS SCHEMAS ///////////////
+
+export const rawExpressionCreateInputZodSchema = z.object({
+    type: z.enum(EXPRESSION_TYPES),
+    letter: z.enum(ENGLISH_LETTERS),
+    maxCount: z.number().max(30),
+    customInstructions: z.string().optional()
+});
