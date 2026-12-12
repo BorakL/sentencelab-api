@@ -1,6 +1,7 @@
 import type { NextFunction, Request, Response } from "express";
 import ExpressionService from "./expressionService.js";
 import ExpressionRepository from "./expressionRepository.js";
+import type { ExpressionType } from "../../types/grammarTypes.js";
 
 class ExpressionController{
     private service: ExpressionService;
@@ -14,6 +15,21 @@ class ExpressionController{
             res.status(201).json({
                 success: true,
                 data: expression
+            })
+        }catch(error){
+            next(error)
+        }
+    }
+
+    async createExpressionsByType(req:Request, res:Response, next:NextFunction){
+        try{
+            const {type} = req.params;
+            const result = await this.service.createExpressionsByType(
+                type as ExpressionType
+            )
+            return res.status(200).json({
+                message: "Expressions processed successfully.",
+                data: result
             })
         }catch(error){
             next(error)
@@ -45,19 +61,19 @@ class ExpressionController{
         }
     }
 
-    async getPaginatedExpressions(req:Request, res:Response, next:NextFunction){
-        try{
-            const page = Number(req.query.page) || 1;
-            const limit = Number(req.query.limit) || 10;
-            const expressions = await this.service.getPaginatedExpressions({},page,limit);
-            res.status(200).json({
-                success: true,
-                data: expressions
-            })
-        }catch(error){
-            next(error)
-        }
-    }
+    // async getPaginatedExpressions(req:Request, res:Response, next:NextFunction){
+    //     try{
+    //         const page = Number(req.query.page) || 1;
+    //         const limit = Number(req.query.limit) || 10;
+    //         const expressions = await this.service.getPaginatedExpressions({},page,limit);
+    //         res.status(200).json({
+    //             success: true,
+    //             data: expressions
+    //         })
+    //     }catch(error){
+    //         next(error)
+    //     }
+    // }
 
     async updateExpression(req:Request<{id:string}>, res:Response, next:NextFunction){
         try{

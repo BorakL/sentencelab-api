@@ -22,7 +22,6 @@ export const levelRangeZodSchema = z.object({
 
 
 /////////////// RAW SENTENCE INPUT SCHEMA ///////////////
-
 export const rawSentenceGenerationParamsZodSchema = z.object({
     type: z.enum(SENTENCE_TYPES),
     topic: rawSentenceTopicZodSchema,
@@ -40,7 +39,6 @@ export const rawSentenceGenerationParamsZodSchema = z.object({
 
 
 /////////////// RAW SENTENCE OUTPUT SCHEMA ///////////////
-
 export const rawSentenceGenerationOutputZodSchema = z.object({
     sentences: z.array(
         z.string().trim().min(1)

@@ -11,6 +11,13 @@ export const expressionTranslationZodSchema = z.object({
     meaning: z.string()
 });
 
+export const expressionMeaningZodSchema = z.object({
+    meaning: z.string().trim().min(1),
+    example: z.string().trim().min(1),
+    imagePrompt: z.string().trim().nullable().default(null),
+    imageId: z.string().nullable().default(null)
+});
+
 
 /////////////// MAIN SCHEMA ///////////////
 
@@ -18,10 +25,18 @@ export const expressionZodSchema = z.object({
     text: z.string(),
     normalizedText: z.string().optional(),
     type: z.enum(EXPRESSION_TYPES),
-    meaning: z.string(),
+    meanings: z.array(expressionMeaningZodSchema),
     slug: z.string().optional(),
     translations: z.record(
         z.string(),
         expressionTranslationZodSchema
     ).default({})
 });
+
+
+/////////////// PARAMS SCHEMAS ///////////////
+
+export const expressionCreateInputZodSchema = z.object({
+    text: z.string(),
+    type: z.enum(EXPRESSION_TYPES).optional()
+})

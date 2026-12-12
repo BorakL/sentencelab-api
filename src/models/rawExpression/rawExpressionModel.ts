@@ -14,7 +14,7 @@ const rawExpressionItemSchema = new mongoose.Schema({
         required: true
     }
 },{
-    _id: false
+    _id: true
 })
 
 const rawExpressionSchema = new mongoose.Schema<IRawExpressionDoc>({
@@ -32,6 +32,8 @@ const rawExpressionSchema = new mongoose.Schema<IRawExpressionDoc>({
         type: [rawExpressionItemSchema],
         required: true
     }
+},{
+    _id:true
 })
 
 const RawExpressionModel = mongoose.model<IRawExpressionDoc,IRawExpressionModel>("RawExpression", rawExpressionSchema);

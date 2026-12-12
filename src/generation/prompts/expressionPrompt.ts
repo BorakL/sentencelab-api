@@ -1,134 +1,124 @@
 import type { IExpressionGenerationInput } from "../types/expressionTypes.js";
 
 
-export function buildExpressionPrompt(params: IExpressionGenerationInput): string {
+export function buildExpressionPrompt(
+    params: IExpressionGenerationInput
+): string {
+    const typeInstruction = params.type
+        ? `The expression type has already been determined: "${params.type}".
+Do not determine or return the expression type.`
+        : `Determine the most appropriate expression type yourself.
+Choose exactly one of the following:
+- phrasal-verb
+- idiom
+- collocation
+- useful-expression`;
+
+    const outputExample = params.type
+        ? `{
+    "level": "B1",
+    "meanings": [
+        {
+            "meaning": "To stop trying to do something because it is too difficult.",
+            "example": "After several failed attempts, he decided to give up.",
+            "imagePrompt": "A frustrated man sitting at a desk, putting down his books and giving up on solving a difficult puzzle."
+        }
+    ]
+}`
+        : `{
+    "type": "phrasal-verb",
+    "level": "B1",
+    "meanings": [
+        {
+            "meaning": "To stop trying to do something because it is too difficult.",
+            "example": "After several failed attempts, he decided to give up.",
+            "imagePrompt": "A frustrated man sitting at a desk, putting down his books and giving up on solving a difficult puzzle."
+        }
+    ]
+}`;
 
     return `
-You are an expert English language teacher and vocabulary content creator.
+You are an expert English linguist, vocabulary specialist, and CEFR language assessor.
 
-Your task is to generate English expressions for language learners based on the provided parameters.
+Your task is to analyze an English expression and generate accurate linguistic information for an English learning application.
 
-GENERATION PARAMETERS:
+## INPUT
 
-- Expression type: ${params.type}
-- Minimum CEFR level: ${params.level.min}
-- Maximum CEFR level: ${params.level.max}
-- Number of expressions: ${params.countPerType}
-- Additional instructions: ${params.customInstructions || "None"}
+Expression: "${params.text}"
 
-GENERAL REQUIREMENTS:
+## EXPRESSION TYPE
 
-1. Generate exactly ${params.countPerType} unique expressions.
-2. Every expression must belong to the requested type: "${params.type}".
-3. Select expressions appropriate for the specified CEFR level range.
-4. Generate expressions that are natural, commonly used in modern English.
-5. Prioritize practical expressions that learners can use in everyday communication.
-6. Avoid rare, outdated, unnatural or overly formal expressions.
-7. Do not generate duplicate expressions or expressions with nearly identical meanings.
-8. Distribute the difficulty reasonably across the requested CEFR level range.
-9. Do not include translations into any language.
+${typeInstruction}
 
-TYPE-SPECIFIC REQUIREMENTS:
+## CEFR LEVEL
 
-- phrasal-verb:
-  Generate commonly used English phrasal verbs.
-  Include different meanings when a phrasal verb has multiple common uses.
+Determine the CEFR level of the expression.
 
-- idiom:
-  Generate established English idioms with figurative meanings.
-  Prioritize idioms that are useful in everyday communication.
+Choose exactly one level:
+- A1
+- A2
+- B1
+- B2
+- C1
+- C2
 
-- collocation:
-  Generate natural combinations of words that frequently occur together.
-  Prioritize common and useful word combinations.
-  Make sure each collocation represents a natural English word combination.
+Consider the following factors:
+- How frequently the expression is used in everyday English.
+- How difficult its meaning is to understand.
+- How idiomatic or figurative the expression is.
+- How much vocabulary and language knowledge are required to understand and use it naturally.
 
-- useful-expression:
-  Generate practical expressions used in everyday conversations and real-life situations.
-  Include expressions that help learners communicate naturally in different contexts.
+Assign the level based on the overall difficulty for an English learner, not merely the grammatical complexity.
 
-CONTENT REQUIREMENTS:
+## MEANINGS
 
-Each generated expression must contain the following fields:
+Identify the distinct, established meanings of the expression.
 
-1. text:
-   - The expression itself.
-   - Use its standard dictionary form.
-   - Do not include explanations or translations.
+Requirements:
+- Include all relevant and commonly recognized meanings.
+- Do not invent meanings or include questionable interpretations.
+- Do not repeat the same meaning using different wording.
+- Explain every meaning clearly and naturally in English.
+- Write definitions suitable for English learners.
+- Provide one natural example sentence for each meaning.
+- Every example must demonstrate the specific meaning being described.
+- Examples should sound natural and reflect real-world English usage.
+- Use different contexts when an expression has multiple meanings.
 
-2. description:
-   - Write a short introduction explaining the general use and context of the expression.
-   - Use one or two natural English sentences.
-   - Mention the expression naturally.
-   - Do not simply repeat one of its individual meanings.
+### MEANING ORDER
 
-3. meanings:
-   - Include all important and commonly used meanings of the expression.
-   - Each meaning must represent a distinct meaning or usage.
-   - Explain each meaning in one clear and concise English sentence.
-   - Avoid duplicate or overlapping meanings.
-   - Do not invent additional meanings just to increase the number of entries.
-   - Include at least one meaning.
+Sort meanings by their frequency of use in modern English:
+1. Most commonly used meaning first.
+2. Less common meanings afterward.
+3. Rare meanings last.
 
-4. examples:
-   - Provide 2 or 3 examples for each meaning.
-   - Every example must clearly demonstrate the specific meaning it belongs to.
-   - Use natural, grammatically correct English.
-   - Prefer realistic everyday situations and contexts.
-   - Vary sentence structures and vocabulary.
-   - Use grammar and vocabulary appropriate for the specified CEFR level.
-   - Avoid examples that are too similar to one another.
-   - Do not include translations.
+Do not prioritize historical, outdated, or unusual meanings over common contemporary usage.
 
-CEFR LEVEL REQUIREMENTS:
+## IMAGE PROMPT
 
-- A1-A2: Use simple vocabulary, basic grammar and familiar everyday situations.
-- B1-B2: Use more varied vocabulary, common idiomatic language and moderately complex sentence structures.
-- C1-C2: Include advanced vocabulary, nuanced meanings and more sophisticated usage where appropriate.
+For every meaning, generate an imagePrompt that describes a visual scene illustrating that specific meaning.
 
-When the requested level range includes multiple CEFR levels, vary the difficulty of the generated expressions and their examples accordingly.
+Requirements:
+- Describe a concrete, easily understandable visual situation.
+- The scene must communicate the meaning without relying on written text.
+- Prefer realistic everyday situations.
+- Avoid abstract descriptions that are difficult to represent visually.
+- Do not include text, captions, labels, or speech bubbles in the image.
 
-ADDITIONAL INSTRUCTIONS:
+If a meaning cannot be effectively represented through a visual scene, return null for imagePrompt.
 
-${params.customInstructions?.trim() || "None"}
+## OUTPUT FORMAT
 
-OUTPUT FORMAT:
+Return ONLY a valid JSON object with the following structure:
 
-Return ONLY a valid JSON array.
+${outputExample}
 
-Each array item must follow this exact structure:
-
-[
-  {
-    "text": "get out",
-    "description": "The phrasal verb 'get out' has several meanings depending on the context.",
-    "meanings": [
-      {
-        "meaning": "To leave a place or exit from somewhere.",
-        "examples": [
-          "Get out of the car. It's dangerous to stay here.",
-          "I usually get out of the house around 8 a.m."
-        ]
-      },
-      {
-        "meaning": "To escape from a difficult or unpleasant situation.",
-        "examples": [
-          "He managed to get out of a difficult situation.",
-          "I need to get out of this relationship."
-        ]
-      }
-    ]
-  }
-]
-
-IMPORTANT OUTPUT RULES:
-
-- Return exactly ${params.countPerType} expression objects.
-- Return a JSON array, not an object containing the array.
-- Do not include the expression type in the output.
-- Do not include normalizedText, translations or any additional fields.
-- Do not include Markdown, code fences, comments or explanations outside the JSON.
-- Ensure all JSON strings are properly escaped.
-- Follow the requested expression type and CEFR level range strictly.
+IMPORTANT:
+- Return only the specified properties.
+- Include the "type" property only when you are asked to determine the expression type.
+- Do not include translations.
+- Do not include explanations outside the JSON object.
+- Do not include markdown formatting.
+- Ensure the JSON is valid.
 `;
 }

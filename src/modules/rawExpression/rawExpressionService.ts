@@ -1,4 +1,4 @@
-import type { QueryFilter } from "mongoose";
+import type { QueryFilter, Types } from "mongoose";
 import type { IRawExpression, IRawExpressionCreateInput } from "../../models/rawExpression/rawExpressionTypes.js";
 import type RawExpressionRepository from "./rawExpressionRepository.js";
 import { rawExpressionCreateInputZodSchema, rawExpressionZodSchema } from "../../models/rawExpression/rawExpressionZodShemas.js";
@@ -64,8 +64,14 @@ class RawExpressionService {
         })
     }
 
-    async updateRawExpression(id:string, data: Partial<IRawExpression>){
-        return await this.repository.updateById(id, data)
+    async updateRawExpression(
+        id:string | Types.ObjectId, 
+        data: Partial<IRawExpression>
+    ){
+        return await this.repository.updateById(
+            id, 
+            data
+        )
     }
 
     async deleteRawExpression(id:string){

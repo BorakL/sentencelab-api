@@ -2,6 +2,7 @@ import type { NextFunction, Request, Response } from "express";
 import RawExpressionService from "./rawExpressionService.js";
 import RawExpressionRepository from "./rawExpressionRepository.js";
 import { success } from "zod";
+import type { ExpressionType } from "../../types/grammarTypes.js";
 
 class RawExpressionController {
     private service: RawExpressionService;

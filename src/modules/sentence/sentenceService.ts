@@ -21,16 +21,16 @@ class SentenceService{
         return await this.repository.findMany(filter);
     }
 
-    async getPaginateSentences(
-        filter: QueryFilter<IExpression>,
-        page = 1,
-        limit = 10
-    ){
-        return await this.repository.findPaginated(filter, {
-            page,
-            limit
-        })
-    }
+    // async getPaginateSentences(
+    //     filter: QueryFilter<IExpression>,
+    //     page = 1,
+    //     limit = 10
+    // ){
+    //     return await this.repository.findPaginated(filter, {
+    //         page,
+    //         limit
+    //     })
+    // }
 
     async updateSentence(id:string, data: Partial<ISentenceUpdateParams>){
         return await this.repository.updateById(id, data)

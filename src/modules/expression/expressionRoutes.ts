@@ -12,15 +12,21 @@ router.post("/", (req,res,next) =>
     expressionController.createExpression(req,res,next)
 )
 
+router.post(
+    "/bulk/:type", 
+    (req,res,next) => 
+        expressionController.createExpressionsByType(req,res,next)
+)
+
 
 /////////////// GET EXPRESSIONS ///////////////
 
-router.get(
-    "/",
-    validatePagination,
-    (req,res,next) => 
-        expressionController.getPaginatedExpressions(req,res,next)
-)
+// router.get(
+//     "/",
+//     validatePagination,
+//     (req,res,next) => 
+//         expressionController.getPaginatedExpressions(req,res,next)
+// )
 
 
 /////////////// GET EXPRESSION BY ID ///////////////

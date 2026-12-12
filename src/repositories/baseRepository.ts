@@ -1,8 +1,8 @@
-import { Types, type AnyKeys, type Model, type QueryFilter, type UpdateQuery } from "mongoose";
+import { type Document, Types, type AnyKeys, type Model, type QueryFilter, type UpdateQuery } from "mongoose";
 import { ValidationError } from "../errors/validationError.js";
 import { NotFoundError } from "../errors/notFoundError.js";
 
-class BaseRepository<TDoc> {
+class BaseRepository<TDoc extends Document> {
     protected model: Model<TDoc>
 
     constructor(model: Model<TDoc>){
@@ -51,7 +51,7 @@ class BaseRepository<TDoc> {
         return document;
     }
 
-    async findOne<T>(filter: QueryFilter<T> = {}): Promise<TDoc> {
+    async findOne(filter: QueryFilter<TDoc> = {}): Promise<TDoc> {
         const document = await this.model.findOne(filter);
         if(!document){
             throw new NotFoundError("Document not found")
@@ -59,12 +59,17 @@ class BaseRepository<TDoc> {
         return document;
     }
 
-    async findMany<T>(filter: QueryFilter<T> = {}): Promise<TDoc[]>{
+    async findOneOrNull(filter: QueryFilter<TDoc> = {}): Promise<TDoc | null> {
+        const document = await this.model.findOne(filter);
+        return document;
+    }    
+
+    async findMany(filter: QueryFilter<TDoc> = {}): Promise<TDoc[]>{
         return await this.model.find(filter)
     }
 
-    async findPaginated<T>(
-        filter: QueryFilter<T> = {},
+    async findPaginated<TDoc>(
+        filter: QueryFilter<TDoc> = {},
         options: {
             page?: number;
             limit?: number;
@@ -111,7 +116,7 @@ class BaseRepository<TDoc> {
             id,
             data,
             {
-                new: true,
+                returnDocument: "after",
                 runValidators: true
             }
         )
