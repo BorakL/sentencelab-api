@@ -6,6 +6,7 @@ import sentenceRoutes from "./modules/sentence/sentenceRoutes.js";
 import sentenceTransformationRoutes from "./modules/sentenceTransformation/sentenceTransformationRoutes.js";
 import topicRoutes from "./modules/topic/topicRoutes.js";
 import rawExpressionsRoutes from "./modules/rawExpression/rawExpressionRoutes.js";
+import { errorHandler } from "./middleware/errorHandler.js";
 
 const app = express();
 
@@ -30,7 +31,6 @@ app.use((req, res) => {
 });
 
 // Global error handler
-// Treba da bude poslednji middleware
 // app.use(errorHandler);
 
 export default app;

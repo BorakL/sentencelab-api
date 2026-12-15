@@ -45,9 +45,23 @@ export const expressionCreateInputZodSchema = z.object({
 
 /////////////// QUERY ///////////////
 export const expressionQueryZodSchema = z.object({
-    page: z.coerce.number().int().positive().default(1),
-    limit: z.coerce.number().int().positive().default(10),
-    type: z.string().trim().optional(),
-    level: z.string().trim().optional(),
-    text: z.string().trim().optional()
+    page: z.coerce.number()
+        .int()
+        .positive()
+        .default(1),
+    limit: z.coerce.number()
+        .int()
+        .positive()
+        .default(10),
+    type: z.string()
+        .transform(v=>v.toLowerCase())
+        .pipe(z.enum(EXPRESSION_TYPES))
+        .optional(),
+    level: z.string()
+        .transform(v=>v.toLowerCase())
+        .pipe(z.enum(CEFR_LEVELS))
+        .optional(),
+    text: z.string()
+        .transform(v=>v.toLowerCase())
+        .optional()
 });

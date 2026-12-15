@@ -1,6 +1,8 @@
 import type { NextFunction, Request, Response } from "express";
 import CategoryService from "./categoryService.js";
 import CategoryRepository from "./categoryRepository.js";
+import { categoryQueryZodSchema } from "../../models/category/categoryZodShemas.js";
+import { escapeRegex } from "../../utils/expressionUtils.js";
 
 class CategoryController {
     private service: CategoryService;
@@ -46,15 +48,33 @@ class CategoryController {
 
     async getPaginatedCategories(req:Request, res:Response, next:NextFunction){
         try{
-            const page = Number(req.query.page) || 1;
-            const limit = Number(req.query.limit) || 10;
-            const categories = await this.service.getPaginatedCategories({},page,limit);
+            const query = categoryQueryZodSchema.parse(req.query);
+            const {title,area,page,limit} = query;
+            const filter = {
+                ...(area && {
+                    area: {
+                        $regex: escapeRegex(area),
+                        $options: "i"
+                    }
+                }),
+                ...(title && {
+                    title:{
+                        $regex: escapeRegex(title),
+                        $options: "i"
+                    }
+                })
+            };
+            const categories = await this.service.getPaginatedCategories(
+                filter,
+                page,
+                limit
+            );
             res.status(200).json({
                 success: true,
                 data: categories
             })
         }catch(error){
-            next(error);
+            next(error)
         }
     }
 

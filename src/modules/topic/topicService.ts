@@ -59,7 +59,7 @@ class TopicService {
     }
 
 
-    async getPaginateTopics(
+    async getPaginatedTopics(
         filter: QueryFilter<ITopic>,
         page = 1,
         limit = 10

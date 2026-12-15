@@ -1,4 +1,5 @@
 import z from "zod";
+import { AREAS } from "../../types/sharedTypes.js";
 
 /////////////// SUBSCHEMAS ///////////////
 
@@ -23,4 +24,15 @@ export const categoryZodSchema = z.object({
 })
 
 
-/////////////// PARAMS SCHEMAS ///////////////
+/////////////// QUERY SCHEMA ///////////////
+export const categoryQueryZodSchema = z.object({
+    title: z.string()
+        .transform(value => value.toLowerCase())
+        .optional(),
+    area: z.string()
+        .transform(value => value.toLocaleLowerCase())
+        .pipe(z.enum(AREAS))
+        .optional(),
+    page: z.coerce.number().int().positive().default(1),
+    limit: z.coerce.number().int().positive().default(10),
+})

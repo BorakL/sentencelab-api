@@ -1,6 +1,8 @@
 import type { NextFunction, Request, Response } from "express";
 import TopicService from "./topicService.js";
 import TopicRepository from "./topicRepository.js";
+import { topicQueryZodSchema } from "../../models/topic/topicZodSchemas.js";
+import { escapeRegex } from "../../utils/expressionUtils.js";
 
 
 class TopicController {
@@ -48,9 +50,21 @@ class TopicController {
 
     async getPaginatedTopics(req:Request, res:Response, next:NextFunction){
         try{
-            const page = Number(req.query.page) || 1;
-            const limit = Number(req.query.limit) || 10;
-            const topics = await this.service.getPaginateTopics({},page,limit)
+            const query = topicQueryZodSchema.parse(req.query);
+            const {title,page,limit} = query;
+            const filter = {
+                ...(title && {
+                    title: {
+                        $regex: escapeRegex(title),
+                        $options: "i"
+                    }
+                })
+            }
+            const topics = await this.service.getPaginatedTopics(
+                filter,
+                page,
+                limit
+            );
             res.status(200).json({
                 success: true,
                 data: topics

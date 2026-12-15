@@ -3,9 +3,7 @@ import ExpressionService from "./expressionService.js";
 import ExpressionRepository from "./expressionRepository.js";
 import type { ExpressionType } from "../../types/grammarTypes.js";
 import { expressionQueryZodSchema } from "../../models/expression/expressionZodShemas.js";
-import type { IExpressionDoc } from "../../models/expression/expressionTypes.js";
-import type { QueryFilter } from "mongoose";
-import { isCEFRLevel, isExpressionType } from "../../utils/expressionUtils.js";
+import { escapeRegex } from "../../utils/expressionUtils.js";
 
 class ExpressionController{
     private service: ExpressionService;
@@ -69,16 +67,26 @@ class ExpressionController{
         try{
             const query = expressionQueryZodSchema.parse(req.query);
             const {page, limit, type, level, text} = query;
-            const filter: QueryFilter<IExpressionDoc> = {};
-            if(text){
-                filter.text = text;
-            }
-            if (type && isExpressionType(type)){
-                filter.type = type;
-            }
-            if(level && isCEFRLevel(level)){
-                filter.level = level
-            }
+            const filter = {
+                ...(type && { 
+                    type: {
+                        $regex: escapeRegex(type),
+                        $options: "i"
+                    }
+                 }),
+                ...(level && { 
+                    level: {
+                        $regex: escapeRegex(level),
+                        $options: "i"
+                    }
+                 }),
+                ...(text && { 
+                    text: {
+                        $regex: escapeRegex(text),
+                        $options: "i"
+                    }
+                 })
+            };
 
             const expressions = await this.service.getPaginatedExpressions(
                 filter,
