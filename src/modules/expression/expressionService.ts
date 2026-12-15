@@ -1,5 +1,5 @@
 import type { QueryFilter } from "mongoose";
-import type { IExpression, IExpressionCreateInput } from "../../models/expression/expressionTypes.js";
+import type { IExpression, IExpressionCreateInput, IExpressionDoc } from "../../models/expression/expressionTypes.js";
 import type ExpressionRepository from "./expressionRepository.js";
 import { expressionCreateInputZodSchema, expressionZodSchema } from "../../models/expression/expressionZodShemas.js";
 import { expressionGenerationInputZodSchema } from "../../generation/schemas/expressionZodSchemas.js";
@@ -139,16 +139,16 @@ class ExpressionService {
         return await this.repository.findMany(filter);
     }
 
-    // async getPaginatedExpressions(
-    //     filter: QueryFilter<IExpression>,
-    //     page = 1,
-    //     limit = 10
-    // ){
-    //     return await this.repository.findPaginated(filter, {
-    //         page,
-    //         limit
-    //     })
-    // }
+    async getPaginatedExpressions(
+        filter: QueryFilter<IExpression>,
+        page = 1,
+        limit = 10
+    ){
+        return await this.repository.findPaginated(filter, {
+            page,
+            limit
+        })
+    }
 
     async updateExpression(id:string, data: Partial<IExpression>){
         return await this.repository.updateById(id, data)

@@ -2,6 +2,10 @@ import type { NextFunction, Request, Response } from "express";
 import ExpressionService from "./expressionService.js";
 import ExpressionRepository from "./expressionRepository.js";
 import type { ExpressionType } from "../../types/grammarTypes.js";
+import { expressionQueryZodSchema } from "../../models/expression/expressionZodShemas.js";
+import type { IExpressionDoc } from "../../models/expression/expressionTypes.js";
+import type { QueryFilter } from "mongoose";
+import { isCEFRLevel, isExpressionType } from "../../utils/expressionUtils.js";
 
 class ExpressionController{
     private service: ExpressionService;
@@ -61,19 +65,35 @@ class ExpressionController{
         }
     }
 
-    // async getPaginatedExpressions(req:Request, res:Response, next:NextFunction){
-    //     try{
-    //         const page = Number(req.query.page) || 1;
-    //         const limit = Number(req.query.limit) || 10;
-    //         const expressions = await this.service.getPaginatedExpressions({},page,limit);
-    //         res.status(200).json({
-    //             success: true,
-    //             data: expressions
-    //         })
-    //     }catch(error){
-    //         next(error)
-    //     }
-    // }
+    async getPaginatedExpressions(req:Request, res:Response, next:NextFunction){
+        try{
+            const query = expressionQueryZodSchema.parse(req.query);
+            const {page, limit, type, level, text} = query;
+            const filter: QueryFilter<IExpressionDoc> = {};
+            if(text){
+                filter.text = text;
+            }
+            if (type && isExpressionType(type)){
+                filter.type = type;
+            }
+            if(level && isCEFRLevel(level)){
+                filter.level = level
+            }
+
+            const expressions = await this.service.getPaginatedExpressions(
+                filter,
+                page,
+                limit
+            );
+            
+            res.status(200).json({
+                success: true,
+                data: expressions
+            });
+        }catch(error){
+            next(error)
+        }
+    }
 
     async updateExpression(req:Request<{id:string}>, res:Response, next:NextFunction){
         try{

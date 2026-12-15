@@ -1,6 +1,7 @@
 import { type Document, Types, type AnyKeys, type Model, type QueryFilter, type UpdateQuery } from "mongoose";
 import { ValidationError } from "../errors/validationError.js";
 import { NotFoundError } from "../errors/notFoundError.js";
+import type { IExpressionDoc } from "../models/expression/expressionTypes.js";
 
 class BaseRepository<TDoc extends Document> {
     protected model: Model<TDoc>
@@ -68,8 +69,8 @@ class BaseRepository<TDoc extends Document> {
         return await this.model.find(filter)
     }
 
-    async findPaginated<TDoc>(
-        filter: QueryFilter<TDoc> = {},
+    async findPaginated(
+        filter: QueryFilter<IExpressionDoc> = {},
         options: {
             page?: number;
             limit?: number;

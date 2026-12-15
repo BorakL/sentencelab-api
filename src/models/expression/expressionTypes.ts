@@ -38,3 +38,10 @@ export interface IExpressionCreateInput extends z.infer<
 
 
 /////////////// QUERY INTERFACES ///////////////
+export interface IExpressionQuery {
+    page?: number;
+    limit?: number;
+    type?: string;
+    level?: string;
+    text?: string;
+}

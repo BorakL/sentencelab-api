@@ -1,6 +1,7 @@
 
 import { z } from "zod";
 import { EXPRESSION_TYPES } from "../../types/grammarTypes.js";
+import { CEFR_LEVELS } from "../../types/sharedTypes.js";
 
 
 /////////////// SUBSCHEMAS ///////////////
@@ -40,3 +41,13 @@ export const expressionCreateInputZodSchema = z.object({
     text: z.string(),
     type: z.enum(EXPRESSION_TYPES).optional()
 })
+
+
+/////////////// QUERY ///////////////
+export const expressionQueryZodSchema = z.object({
+    page: z.coerce.number().int().positive().default(1),
+    limit: z.coerce.number().int().positive().default(10),
+    type: z.string().trim().optional(),
+    level: z.string().trim().optional(),
+    text: z.string().trim().optional()
+});

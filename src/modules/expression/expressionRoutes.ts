@@ -21,12 +21,12 @@ router.post(
 
 /////////////// GET EXPRESSIONS ///////////////
 
-// router.get(
-//     "/",
-//     validatePagination,
-//     (req,res,next) => 
-//         expressionController.getPaginatedExpressions(req,res,next)
-// )
+router.get(
+    "/",
+    validatePagination,
+    (req,res,next) => 
+        expressionController.getPaginatedExpressions(req,res,next)
+)
 
 
 /////////////// GET EXPRESSION BY ID ///////////////
