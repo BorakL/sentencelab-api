@@ -1,5 +1,4 @@
 import type { Model, Document } from "mongoose";
-import type { IBaseQuery } from "../../types/sharedTypes.js";
 import type { z } from "zod";
 import type { categoryTranslationZodSchema, categoryZodSchema } from "./categoryZodShemas.js";
 
@@ -18,13 +17,3 @@ export interface ICategory extends z.infer<typeof categoryZodSchema> {}
 
 export interface ICategoryDoc extends ICategory, Document {}
 export interface ICategoryModel extends Model<ICategoryDoc> {}
-
-
-/////////////// PARAMS INTERFACES (PARAMS CREATE, PARAMS UPDATE) ///////////////
-
-
-/////////////// QUERY INTERFACES ///////////////
-
-export interface ICategoryQuery extends IBaseQuery {
-    search?: string;
-}

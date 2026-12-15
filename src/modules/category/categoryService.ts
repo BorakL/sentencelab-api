@@ -1,6 +1,7 @@
 import type { QueryFilter } from "mongoose";
 import type { ICategory } from "../../models/category/categoryTypes.js";
 import type CategoryRepository from "./categoryRepository.js";
+import type { IPaginationQueryType } from "../../types/sharedTypes.js";
 
 class CategoryService {
     private repository: CategoryRepository;
@@ -23,13 +24,9 @@ class CategoryService {
 
     async getPaginatedCategories(
         filter: QueryFilter<ICategory>,
-        page = 1,
-        limit = 10
+        paginationQuery: IPaginationQueryType
     ) {
-        return this.repository.findPaginated(filter, {
-            page,
-            limit
-        });
+        return this.repository.findPaginated(filter, paginationQuery);
     }
 
     async updateCategory(id:string, data:Partial<ICategory>){

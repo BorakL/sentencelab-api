@@ -1,3 +1,6 @@
+import type z from "zod";
+import { paginationQueryZodSchema } from "./sharedZodSchemas.js";
+
 export const CEFR_LEVELS = [
     "a1",
     "a2",
@@ -21,9 +24,6 @@ export const ENGLISH_LETTERS = [
 
 export type EnglishLetter = typeof ENGLISH_LETTERS[number];
 
-export interface IBaseQuery {
-    page?: number;
-    limit?: number;
-    sortBy?: string;
-    sortOrder?: "asc" | "desc";
-}
+export interface IPaginationQueryType extends z.infer<
+    typeof paginationQueryZodSchema
+>{}

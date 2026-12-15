@@ -1,6 +1,7 @@
 import { type Document, Types, type AnyKeys, type Model, type QueryFilter, type UpdateQuery } from "mongoose";
 import { ValidationError } from "../errors/validationError.js";
 import { NotFoundError } from "../errors/notFoundError.js";
+import type { IPaginationQueryType } from "../types/sharedTypes.js";
 
 class BaseRepository<TDoc extends Document> {
     protected model: Model<TDoc>
@@ -70,16 +71,11 @@ class BaseRepository<TDoc extends Document> {
 
     async findPaginated(
         filter: QueryFilter<TDoc> = {},
-        options: {
-            page?: number;
-            limit?: number;
-            sortBy?: string;
-            sortOrder?: "asc" | "desc";
-        } = {}
+        options: IPaginationQueryType
     ){
         const {
             page = 1,
-            limit = 10,
+            limit = 50,
             sortBy = "createdAt",
             sortOrder = "desc"
         } = options

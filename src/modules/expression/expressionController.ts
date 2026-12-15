@@ -4,6 +4,7 @@ import ExpressionRepository from "./expressionRepository.js";
 import type { ExpressionType } from "../../types/grammarTypes.js";
 import { expressionQueryZodSchema } from "../../models/expression/expressionZodShemas.js";
 import { escapeRegex } from "../../utils/expressionUtils.js";
+import { paginationQueryZodSchema } from "../../types/sharedZodSchemas.js";
 
 class ExpressionController{
     private service: ExpressionService;
@@ -66,7 +67,8 @@ class ExpressionController{
     async getPaginatedExpressions(req:Request, res:Response, next:NextFunction){
         try{
             const query = expressionQueryZodSchema.parse(req.query);
-            const {page, limit, type, level, text} = query;
+            const paginationQuery = paginationQueryZodSchema.parse(req.query);
+            const {type,level,text} = query;
             const filter = {
                 ...(type && { 
                     type: {
@@ -90,8 +92,7 @@ class ExpressionController{
 
             const expressions = await this.service.getPaginatedExpressions(
                 filter,
-                page,
-                limit
+                paginationQuery
             );
             
             res.status(200).json({

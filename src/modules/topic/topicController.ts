@@ -3,6 +3,7 @@ import TopicService from "./topicService.js";
 import TopicRepository from "./topicRepository.js";
 import { topicQueryZodSchema } from "../../models/topic/topicZodSchemas.js";
 import { escapeRegex } from "../../utils/expressionUtils.js";
+import { paginationQueryZodSchema } from "../../types/sharedZodSchemas.js";
 
 
 class TopicController {
@@ -51,7 +52,8 @@ class TopicController {
     async getPaginatedTopics(req:Request, res:Response, next:NextFunction){
         try{
             const query = topicQueryZodSchema.parse(req.query);
-            const {title,page,limit} = query;
+            const paginationQuery = paginationQueryZodSchema.parse(req.query);
+            const {title} = query;
             const filter = {
                 ...(title && {
                     title: {
@@ -62,8 +64,7 @@ class TopicController {
             }
             const topics = await this.service.getPaginatedTopics(
                 filter,
-                page,
-                limit
+                paginationQuery
             );
             res.status(200).json({
                 success: true,

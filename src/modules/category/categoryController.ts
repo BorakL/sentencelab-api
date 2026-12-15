@@ -3,6 +3,7 @@ import CategoryService from "./categoryService.js";
 import CategoryRepository from "./categoryRepository.js";
 import { categoryQueryZodSchema } from "../../models/category/categoryZodShemas.js";
 import { escapeRegex } from "../../utils/expressionUtils.js";
+import { paginationQueryZodSchema } from "../../types/sharedZodSchemas.js";
 
 class CategoryController {
     private service: CategoryService;
@@ -49,7 +50,8 @@ class CategoryController {
     async getPaginatedCategories(req:Request, res:Response, next:NextFunction){
         try{
             const query = categoryQueryZodSchema.parse(req.query);
-            const {title,area,page,limit} = query;
+            const paginationQuery = paginationQueryZodSchema.parse(req.query);
+            const {title,area} = query;
             const filter = {
                 ...(area && {
                     area: {
@@ -66,8 +68,7 @@ class CategoryController {
             };
             const categories = await this.service.getPaginatedCategories(
                 filter,
-                page,
-                limit
+                paginationQuery
             );
             res.status(200).json({
                 success: true,

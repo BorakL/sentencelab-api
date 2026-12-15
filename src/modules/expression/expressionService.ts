@@ -10,6 +10,7 @@ import type { ExpressionType } from "../../types/grammarTypes.js";
 import RawExpressionRepository from "../rawExpression/rawExpressionRepository.js";
 import RawExpressionService from "../rawExpression/rawExpressionService.js";
 import type { IRawExpressionDoc } from "../../models/rawExpression/rawExpressionTypes.js";
+import type { IPaginationQueryType } from "../../types/sharedTypes.js";
 
 class ExpressionService {
     private repository: ExpressionRepository;
@@ -141,13 +142,9 @@ class ExpressionService {
 
     async getPaginatedExpressions(
         filter: QueryFilter<IExpression>,
-        page = 1,
-        limit = 10
+        paginationQuery: IPaginationQueryType
     ){
-        return await this.repository.findPaginated(filter, {
-            page,
-            limit
-        })
+        return await this.repository.findPaginated(filter, paginationQuery)
     }
 
     async updateExpression(id:string, data: Partial<IExpression>){

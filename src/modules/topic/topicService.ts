@@ -7,6 +7,7 @@ import { NotFoundError } from "../../errors/notFoundError.js";
 import { topicCreateInputZodSchema, topicZodSchema } from "../../models/topic/topicZodSchemas.js";
 import { generateTopic } from "../../generation/generators/topicGenerator.js";
 import { topicGenerationInputZodSchema } from "../../generation/schemas/topicZodSchemas.js";
+import type { IPaginationQueryType } from "../../types/sharedTypes.js";
 
 class TopicService {
     private repository:TopicRepository;
@@ -61,13 +62,9 @@ class TopicService {
 
     async getPaginatedTopics(
         filter: QueryFilter<ITopic>,
-        page = 1,
-        limit = 10
+        paginationQuery: IPaginationQueryType
     ){
-        return await this.repository.findPaginated(filter, {
-            page,
-            limit
-        })
+        return await this.repository.findPaginated(filter,paginationQuery)
     }
 
 
