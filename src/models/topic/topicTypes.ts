@@ -1,10 +1,11 @@
 
-import type { Model, Types, Document } from "mongoose";
+import type { Model, Document } from "mongoose";
 import type { z, infer as ZodInfer } from "zod";
 
 import {
     topicCreateInputZodSchema,
-    topicTranslationsZodSchema
+    topicTranslationsZodSchema,
+    topicZodSchema
 } from "./topicZodSchemas.js";
 
 
@@ -14,14 +15,7 @@ export interface ITopicTranslations extends z.infer<typeof topicTranslationsZodS
 
 /////////////// MAIN (SCHEMA) INTERFACE ///////////////
 
-export interface ITopic {
-    title: string;
-    categoryId: Types.ObjectId;
-    summary: string;
-    explanation: string;
-    generationPrompt: string;
-    translations: Record<string, ITopicTranslations>;
-}
+type ITopic = z.infer<typeof topicZodSchema>;
 
 
 /////////////// DOCUMENT, MODEL INTERFACES ///////////////

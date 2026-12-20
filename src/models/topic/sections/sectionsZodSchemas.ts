@@ -1,51 +1,60 @@
 import { z } from "zod";
 
+// Section Base
+const sectionBaseZodSchema = z.object({
+    title: z.string().trim().min(1).optional()
+});
+
 // Examples
-export const examplesZodSchema = z.object({
+export const examplesZodSchema = sectionBaseZodSchema.extend({
+    type: z.literal("examples"),
     examples: z.array(z.string()).min(1)
 });
 
 
 // Learning tips
-export const learningTipZodSchema = z.object({
-    title: z.string().optional(),
-    tip: z.string(),
-    correct: z.string().optional(),
-    wrong: z.string().optional()
+const learningTipZodSchema = z.object({
+    title: z.string().trim().min(1).optional(),
+    tip: z.string().trim().min(1),
+    correct: z.string().trim().min(1).optional(),
+    wrong: z.string().trim().min(1).optional()
 });
 
-export const learningTipsZodSchema = z.object({
+export const learningTipsZodSchema = sectionBaseZodSchema.extend({
+    type: z.literal("learningTips"),
     learningTips: z.array(learningTipZodSchema).min(1)
 });
 
 
 // Stages
-export const stageZodSchema = z.object({
-    label: z.string(),
-    value: z.string()
+const stageZodSchema = z.object({
+    label: z.string().trim().min(1),
+    value: z.string().trim().min(1)
 });
 
-export const stagesZodSchema = z.object({
+export const stagesZodSchema = sectionBaseZodSchema.extend({
+    type: z.literal("stages"),
     stages: z.array(stageZodSchema).min(1),
     examples: z.array(z.string()).min(1)
 });
 
 
 // How to form
-export const structurePartZodSchema = z.object({
-    label: z.string(),
+const structurePartZodSchema = z.object({
+    label: z.string().trim().min(1),
     value: z.union([
-        z.string(),
-        z.array(z.string())
+        z.string().trim().min(1),
+        z.array(z.string().trim().min(1)).min(1)
     ])
 });
 
-export const sentenceStructureZodSchema = z.object({
+const sentenceStructureZodSchema = z.object({
     parts: z.array(structurePartZodSchema).min(1),
     examples: z.array(z.string()).min(1)
 });
 
-export const howToFormZodSchema = z.object({
+export const howToFormZodSchema = sectionBaseZodSchema.extend({
+    type: z.literal("howToForm"),
     affirmative: z.array(sentenceStructureZodSchema).optional(),
     negative: z.array(sentenceStructureZodSchema).optional(),
     interrogative: z.array(sentenceStructureZodSchema).optional()
@@ -53,69 +62,75 @@ export const howToFormZodSchema = z.object({
 
 
 // Uses
-export const useZodSchema = z.object({
-    title: z.string(),
-    description: z.string(),
+const useZodSchema = z.object({
+    title: z.string().trim().min(1),
+    description: z.string().trim().min(1),
     examples: z.array(z.string()).min(1)
 });
 
-export const usesZodSchema = z.object({
+export const usesZodSchema = sectionBaseZodSchema.extend({
+    type: z.literal("uses"),
     uses: z.array(useZodSchema).min(1)
 });
 
 
 // Formation
-export const formationZodSchema = z.object({
-    rule: z.string(),
+export const formationZodSchema = sectionBaseZodSchema.extend({
+    type: z.literal("formation"),
+    rule: z.string().trim().min(1),
     examples: z.array(z.string()).min(1)
 });
 
 
 // Types
-export const typeZodSchema = z.object({
+const typeZodSchema = z.object({
     title: z.string(),
-    description: z.string(),
-    structure: z.string().optional(),
+    description: z.string().trim().min(1),
+    structure: z.string().trim().min(1).optional(),
     examples: z.array(z.string()).min(1)
 });
 
-export const typesZodSchema = z.object({
+export const typesZodSchema = sectionBaseZodSchema.extend({
+    type: z.literal("types"),
     types: z.array(typeZodSchema).min(1)
 });
 
 
 // Comparison
-export const comparisonZodSchema = z.object({
-    title: z.string(),
-    description: z.string().optional(),
+export const comparisonZodSchema = sectionBaseZodSchema.extend({
+    type: z.literal("comparison"),
+    title: z.string().trim().min(1),
+    description: z.string().trim().min(1).optional(),
     items: z.array(z.object({
         label: z.string(),
-        description: z.string().optional(),
+        description: z.string().trim().min(1).optional(),
         examples: z.array(z.string()).min(1)
     })).min(1)
 });
 
 
 // Common mistakes
-export const commonMistakeZodSchema = z.object({
-    wrong: z.string(),
-    correct: z.string(),
-    explanation: z.string().optional()
+const commonMistakeZodSchema = z.object({
+    wrong: z.string().trim().min(1),
+    correct: z.string().trim().min(1),
+    explanation: z.string().trim().min(1).optional()
 });
 
-export const commonMistakesZodSchema = z.object({
+export const commonMistakesZodSchema = sectionBaseZodSchema.extend({
+    type: z.literal("commonMistakes"),
     commonMistakes: z.array(commonMistakeZodSchema).min(1)
 });
 
 
 // Patterns
-export const patternZodSchema = z.object({
-    structure: z.string(),
-    description: z.string().optional(),
+const patternZodSchema = z.object({
+    structure: z.string().trim().min(1),
+    description: z.string().trim().min(1).optional(),
     examples: z.array(z.string()).min(1)
 });
 
-export const patternsZodSchema = z.object({
+export const patternsZodSchema = sectionBaseZodSchema.extend({
+    type: z.literal("patterns"),
     patterns: z.array(patternZodSchema).min(1)
 });
 

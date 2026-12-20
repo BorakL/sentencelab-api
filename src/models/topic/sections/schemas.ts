@@ -6,8 +6,11 @@ import { Schema } from "mongoose";
 export const examplesSchema = new Schema({
     examples: {
         type: [String],
-        required: true,
-        validate: (value: string[]) => value.length >= 1
+        required: true,        
+        validate: {
+            validator: (value: string[]) => value.length >= 1,
+            message: "At least one example is required."
+        }
     }
 }, { _id: false });
 
@@ -27,7 +30,10 @@ export const learningTipsSchema = new Schema({
     learningTips: {
         type: [learningTipSchema],
         required: true,
-        validate: (value: unknown[]) => value.length >= 1
+        validate: {
+            validator: (value: unknown[]) => value.length >= 1,
+            message: "At least one learnings tips is required."
+        }
     }
 }, { _id: false });
 
@@ -53,7 +59,10 @@ export const stagesSchema = new Schema({
     examples: {
         type: [String],
         required: true,
-        validate: (value: string[]) => value.length >= 1
+        validate: {
+            validator: (value: string[]) => value.length >= 1,
+            message: "At least one example of stage is required."
+        }
     }
 }, { _id: false });
 
@@ -82,7 +91,10 @@ export const sentenceStructureSchema = new Schema({
     examples: {
         type: [String],
         required: true,
-        validate: (value: string[]) => value.length >= 1
+        validate: {
+            validator: (value: string[]) => value.length >= 1,
+            message: "At least one example is required."
+        }
     }
 }, { _id: false });
 
@@ -101,6 +113,20 @@ export const howToFormSchema = new Schema({
     }
 }, { _id: false });
 
+howToFormSchema.pre("validate", function () {
+    const hasForm =
+        (this.affirmative?.length ?? 0) > 0 ||
+        (this.negative?.length ?? 0) > 0 ||
+        (this.interrogative?.length ?? 0) > 0;
+
+    if (!hasForm) {
+        this.invalidate(
+            "affirmative",
+            "At least one sentence form is required."
+        );
+    }
+});
+
 
 // Uses
 export const useSchema = new Schema({
@@ -115,7 +141,10 @@ export const useSchema = new Schema({
     examples: {
         type: [String],
         required: true,
-        validate: (value: string[]) => value.length >= 1
+        validate: {
+            validator: (value: string[]) => value.length >= 1,
+            message: "At least one example of use is required."
+        }
     }
 }, { _id: false });
 
@@ -123,7 +152,10 @@ export const usesSchema = new Schema({
     uses: {
         type: [useSchema],
         required: true,
-        validate: (value: unknown[]) => value.length >= 1
+        validate: {
+            validator: (value: unknown[]) => value.length >= 1,
+            message: "At least one use is required."
+        }
     }
 }, { _id: false });
 
@@ -137,7 +169,10 @@ export const formationSchema = new Schema({
     examples: {
         type: [String],
         required: true,
-        validate: (value: string[]) => value.length >= 1
+        validate: {
+            validator: (value: string[]) => value.length >= 1,
+            message: "At least one example of formation is required."
+        }
     }
 }, { _id: false });
 
@@ -156,7 +191,10 @@ export const typeSchema = new Schema({
     examples: {
         type: [String],
         required: true,
-        validate: (value: string[]) => value.length >= 1
+        validate: {
+            validator: (value: string[]) => value.length >= 1,
+            message: "At least one example of type is required."
+        }
     }
 }, { _id: false });
 
@@ -164,7 +202,10 @@ export const typesSchema = new Schema({
     types: {
         type: [typeSchema],
         required: true,
-        validate: (value: unknown[]) => value.length >= 1
+        validate: {
+            validator: (value: unknown[]) => value.length >= 1,
+            message: "At least one type is required."
+        }
     }
 }, { _id: false });
 
@@ -179,7 +220,10 @@ export const comparisonItemSchema = new Schema({
     examples: {
         type: [String],
         required: true,
-        validate: (value: string[]) => value.length >= 1
+        validate: {
+            validator: (value: string[]) => value.length >= 1,
+            message: "At least one example of comparison is required."
+        }
     }
 }, { _id: false });
 
@@ -192,7 +236,10 @@ export const comparisonSchema = new Schema({
     items: {
         type: [comparisonItemSchema],
         required: true,
-        validate: (value: unknown[]) => value.length >= 1
+        validate: {
+            validator: (value: unknown[]) => value.length >= 1,
+            message: "At least one comparison is required."
+        }
     }
 }, { _id: false });
 
@@ -214,7 +261,10 @@ export const commonMistakesSchema = new Schema({
     commonMistakes: {
         type: [commonMistakeSchema],
         required: true,
-        validate: (value: unknown[]) => value.length >= 1
+        validate: {
+            validator: (value: string[]) => value.length >= 1,
+            message: "At least one example of use is required."
+        }
     }
 }, { _id: false });
 
@@ -229,7 +279,10 @@ export const patternSchema = new Schema({
     examples: {
         type: [String],
         required: true,
-        validate: (value: string[]) => value.length >= 1
+        validate: {
+            validator: (value: string[]) => value.length >= 1,
+            message: "At least one example of pattern is required."
+        }
     }
 }, { _id: false });
 
@@ -237,6 +290,9 @@ export const patternsSchema = new Schema({
     patterns: {
         type: [patternSchema],
         required: true,
-        validate: (value: unknown[]) => value.length >= 1
+        validate: {
+            validator: (value: unknown[]) => value.length >= 1,
+            message: "At least one pattern is required."
+        }
     }
 }, { _id: false });

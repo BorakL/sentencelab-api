@@ -6,10 +6,6 @@ export const topicTranslationsSchema = new mongoose.Schema<ITopicTranslations>({
         type: String,
         required: true
     },
-    summary: {
-        type: String,
-        required: true
-    },
     explanation: {
         type: String, 
         required: true
@@ -18,3 +14,16 @@ export const topicTranslationsSchema = new mongoose.Schema<ITopicTranslations>({
 {
     _id: false
 })
+
+
+export const sectionSchema = new mongoose.Schema(
+    {
+        title: {
+            type: String,
+            trim: true
+        }
+    },
+    {
+        discriminatorKey: "type"
+    }
+);

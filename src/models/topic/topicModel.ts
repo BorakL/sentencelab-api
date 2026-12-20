@@ -1,23 +1,19 @@
 import mongoose, { Schema } from "mongoose";
 import type { ITopicDoc, ITopicModel } from "./topicTypes.js";
-import { topicTranslationsSchema } from "./topicSubschemas.js";
+import { sectionSchema, topicTranslationsSchema } from "./topicSubschemas.js";
 import slugify from "slugify";
+import { commonMistakesSchema, comparisonSchema, examplesSchema, formationSchema, howToFormSchema, learningTipsSchema, patternsSchema, stagesSchema, typesSchema, usesSchema } from "./sections/schemas.js";
 
 
 const topicSchema = new mongoose.Schema({
     title: {
         type: String,
         required: true,
-        unique: true,
         trim: true
     },
     categoryId: {
         type: Schema.Types.ObjectId,
         ref: "Category",
-        required: true
-    },
-    summary: {
-        type: String,
         required: true
     },
     explanation: {
@@ -37,16 +33,35 @@ const topicSchema = new mongoose.Schema({
         type: Map,
         of: topicTranslationsSchema,
         default: {}
-    }
+    },
+    sections: [sectionSchema]
 },{
     timestamps: true
 })
+
+topicSchema.index(
+    { title: 1, categoryId: 1 },
+    { unique: true }
+);
 
 topicSchema.pre("validate", async function(){
     if(this.isNew || this.isModified("title")){
         this.slug = slugify(this.title, {lower: true, strict: true})
     }
 })
+
+const sectionArray = topicSchema.path("sections") as mongoose.Schema.Types.DocumentArray;
+
+sectionArray.discriminator("examples", examplesSchema);
+sectionArray.discriminator("learningTips", learningTipsSchema);
+sectionArray.discriminator("stages", stagesSchema);
+sectionArray.discriminator("howToForm", howToFormSchema);
+sectionArray.discriminator("uses", usesSchema);
+sectionArray.discriminator("formation", formationSchema);
+sectionArray.discriminator("types", typesSchema);
+sectionArray.discriminator("comparison", comparisonSchema);
+sectionArray.discriminator("commonMistakes", commonMistakesSchema);
+sectionArray.discriminator("patterns", patternsSchema);
 
 const TopicModel = mongoose.model<ITopicDoc, ITopicModel>("Topic", topicSchema)
 

@@ -1,5 +1,6 @@
 
 import { z } from "zod";
+import { sectionZodSchema } from "./sections/sectionsZodSchemas.js";
 
 
 /////////////// SUBSCHEMAS ///////////////
@@ -15,14 +16,14 @@ export const topicTranslationsZodSchema = z.object({
 export const topicZodSchema = z.object({
     title: z.string().min(1),
     categoryId: z.string().regex(/^[0-9a-fA-F]{24}$/, "Invalid category ID"),
-    summary: z.string(),
     explanation: z.string(),
     generationPrompt: z.string(),
     slug: z.string().optional(),
     translations: z.record(
         z.string(),
         topicTranslationsZodSchema
-    ).default({})
+    ).default({}),
+    sections: z.array(sectionZodSchema).min(1)
 });
 
 
