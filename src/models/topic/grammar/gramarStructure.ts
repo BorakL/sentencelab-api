@@ -2,15 +2,7 @@ import type { SectionType } from "../../../types/grammarSectionSchemas.js";
 
 const tensesSections = [
     "howToForm",
-    "uses",
     "formation",
-    "patterns",
-    "commonMistakes",
-    "learningTips"
-] as const satisfies readonly SectionType[]
-
-const phrasalVerbSections = [
-    "uses",
     "patterns",
     "commonMistakes",
     "learningTips"
@@ -18,14 +10,13 @@ const phrasalVerbSections = [
 
 const modalVerbsSections = [
     "howToForm",
-    "uses",
     "comparison",
     "commonMistakes",
     "learningTips"
 ] as const satisfies readonly SectionType[]
 
 const stativeVerbsSections = [
-    "uses",
+    "types",
     "examples",
     "comparison",
     "commonMistakes",
@@ -40,7 +31,6 @@ const irregularVerbsSections = [
 
 const gerundsSections = [
     "formation",
-    "uses",
     "comparison",
     "patterns",
     "commonMistakes",
@@ -49,7 +39,6 @@ const gerundsSections = [
 
 const infinitiveSections = [
     "types",
-    "uses",
     "comparison",
     "patterns",
     "commonMistakes",
@@ -73,14 +62,12 @@ const causativeSections = [
 const nounsSections = [
     "types",
     "formation",
-    "uses",
     "comparison",
     "commonMistakes",
     "learningTips"
 ] as const satisfies readonly SectionType[]
 
 const articlesSections = [
-    "uses",
     "comparison",
     "patterns",
     "commonMistakes",
@@ -88,7 +75,6 @@ const articlesSections = [
 ] as const satisfies readonly SectionType[]
 
 const quantifiersSections = [
-    "uses",
     "comparison",
     "patterns",
     "commonMistakes",
@@ -97,7 +83,6 @@ const quantifiersSections = [
 
 const pronounsSections = [
     "types",
-    "uses",
     "comparison",
     "patterns",
     "commonMistakes",
@@ -105,7 +90,6 @@ const pronounsSections = [
 ] as const satisfies readonly SectionType[]
 
 const possessivesSections = [
-    "uses",
     "comparison",
     "patterns",
     "commonMistakes",
@@ -114,7 +98,6 @@ const possessivesSections = [
 
 const comparisonSections = [
     "formation",
-    "uses",
     "comparison",
     "patterns",
     "commonMistakes",
@@ -123,7 +106,6 @@ const comparisonSections = [
 
 const adverbsSections = [
     "types",
-    "uses",
     "patterns",
     "comparison",
     "commonMistakes",
@@ -132,7 +114,6 @@ const adverbsSections = [
 
 const adjectivesSections = [
     "types",
-    "uses",
     "patterns",
     "comparison",
     "commonMistakes",
@@ -140,7 +121,6 @@ const adjectivesSections = [
 ] as const satisfies readonly SectionType[]
 
 const intensifiersMitigatorsSections = [
-    "uses",
     "comparison",
     "patterns",
     "commonMistakes",
@@ -148,7 +128,6 @@ const intensifiersMitigatorsSections = [
 ] as const satisfies readonly SectionType[]
 
 const prepositionsOfTimeSections = [
-    "uses",
     "comparison",
     "patterns",
     "commonMistakes",
@@ -156,7 +135,6 @@ const prepositionsOfTimeSections = [
 ] as const satisfies readonly SectionType[]
 
 const prepositionsOfPlaceSections = [
-    "uses",
     "comparison",
     "patterns",
     "commonMistakes",
@@ -164,7 +142,6 @@ const prepositionsOfPlaceSections = [
 ] as const satisfies readonly SectionType[]
 
 const prepositionsOfMovementAndDirectionSections = [
-    "uses",
     "comparison",
     "patterns",
     "commonMistakes",
@@ -172,7 +149,6 @@ const prepositionsOfMovementAndDirectionSections = [
 ] as const satisfies readonly SectionType[]
 
 const prepositionsOfMannerMeansAndInstrumentSections = [
-    "uses",
     "comparison",
     "patterns",
     "commonMistakes",
@@ -180,16 +156,6 @@ const prepositionsOfMannerMeansAndInstrumentSections = [
 ] as const satisfies readonly SectionType[]
 
 const dependentPrepositionsSections = [
-    "uses",
-    "patterns",
-    "comparison",
-    "commonMistakes",
-    "learningTips"
-] as const satisfies readonly SectionType[]
-
-const otherPrepositionsSections = [
-    "types",
-    "uses",
     "patterns",
     "comparison",
     "commonMistakes",
@@ -199,7 +165,6 @@ const otherPrepositionsSections = [
 const sentenceTypesSections = [
     "types",
     "howToForm",
-    "uses",
     "patterns",
     "comparison",
     "commonMistakes",
@@ -208,7 +173,6 @@ const sentenceTypesSections = [
 
 const wordOrderSections = [
     "howToForm",
-    "uses",
     "patterns",
     "comparison",
     "commonMistakes",
@@ -217,7 +181,6 @@ const wordOrderSections = [
 
 const conditionalsSections = [
     "howToForm",
-    "uses",
     "comparison",
     "patterns",
     "commonMistakes",
@@ -226,7 +189,6 @@ const conditionalsSections = [
 
 const passiveVoiceSections = [
     "howToForm",
-    "uses",
     "formation",
     "comparison",
     "patterns",
@@ -236,7 +198,6 @@ const passiveVoiceSections = [
 
 const reportedSpeechSections = [
     "howToForm",
-    "uses",
     "comparison",
     "patterns",
     "commonMistakes",
@@ -245,16 +206,6 @@ const reportedSpeechSections = [
 
 const relativeClausesSections = [
     "types",
-    "uses",
-    "patterns",
-    "comparison",
-    "commonMistakes",
-    "learningTips"
-] as const satisfies readonly SectionType[]
-
-const clausesSections = [
-    "types",
-    "uses",
     "patterns",
     "comparison",
     "commonMistakes",
@@ -263,7 +214,6 @@ const clausesSections = [
 
 const conjunctionsConnectorsSections = [
     "types",
-    "uses",
     "patterns",
     "comparison",
     "commonMistakes",
@@ -273,7 +223,6 @@ const conjunctionsConnectorsSections = [
 const inversionEmphasisSections = [
     "types",
     "howToForm",
-    "uses",
     "patterns",
     "comparison",
     "commonMistakes",
@@ -282,419 +231,362 @@ const inversionEmphasisSections = [
 
 const ellipsisSubstitutionSections = [
     "types",
-    "uses",
     "patterns",
     "comparison",
     "commonMistakes",
     "learningTips"
 ] as const satisfies readonly SectionType[]
 
+// Replace this local alias with the shared LevelType import if available.
+type LevelType = "A1" | "A2" | "B1" | "B2" | "C1" | "C2";
 
+export type GrammarTopic = {
+    title: string;
+    hasUses: boolean;
+    // Omitted: all CEFR levels; specified levels are practice recommendations.
+    levels?: LevelType[];
+};
 
+type GrammarSubcategory = {
+    topics: GrammarTopic[];
+    sections: readonly SectionType[];
+};
 
+type GrammarStructure = {
+    Grammar: Record<string, Record<string, GrammarSubcategory>>;
+};
 
-export const grammarStructure = {
+const habitSections = ["patterns", "comparison", "commonMistakes", "learningTips"] as const satisfies readonly SectionType[];
+const auxiliaryVerbsSections = ["howToForm", "comparison", "commonMistakes", "learningTips"] as const satisfies readonly SectionType[];
+const nounClausesSections = ["types", "patterns", "commonMistakes", "learningTips"] as const satisfies readonly SectionType[];
 
+export const grammarStructure: GrammarStructure = {
   "Grammar": {
-
     "Tenses": {
-        "Present Tenses": {
-            topics: [
-                "Present Simple",
-                "Present Continuous",
-                "Present Perfect",
-                "Present Perfect Continuous"
-            ],
-            sections: tensesSections 
-        },
-        "Past Tenses": {
-            topics: [
-                "Past Simple",
-                "Past Continuous",
-                "Past Perfect",
-                "Past Perfect Continuous"
-            ],
-            sections: tensesSections
-        },
-        "Future Tenses": {
-            topics: [
-                "Future Simple",
-                "Future Continuous",
-                "Future Perfect",
-                "Future Perfect Continuous"
-            ],
-            sections: tensesSections
-        },
-        "Other Future Forms": {
-            topics: [
-                "Be going to",
-                "Present Continuous for Future",
-                "Present Simple for Future",
-                "Future in the Past",
-                "Be about to"
-            ],
-            sections: tensesSections
-        }
-    },
-
-    "Verbs": {
-      "Phrasal Verbs": {
+      "Present Tenses": {
         topics: [
-            "Phrasal Verbs with Look",
-            "Phrasal Verbs with Get",
-            "Phrasal Verbs with Take",
-            "Phrasal Verbs with Put",
-            "Phrasal Verbs with Break",
-            "Phrasal Verbs with Turn"
+          { title: "Present Simple", hasUses: true },
+          { title: "Present Continuous", hasUses: true },
+          { title: "Present Perfect", hasUses: true, levels: ["A2", "B1", "B2", "C1", "C2"] },
+          { title: "Present Perfect Continuous", hasUses: true, levels: ["B1", "B2", "C1", "C2"] }
         ],
-        sections: phrasalVerbSections
+        sections: tensesSections
+      },
+      "Past Tenses": {
+        topics: [
+          { title: "Past Simple", hasUses: true },
+          { title: "Past Continuous", hasUses: true, levels: ["A2", "B1", "B2", "C1", "C2"] },
+          { title: "Past Perfect", hasUses: true, levels: ["B1", "B2", "C1", "C2"] },
+          { title: "Past Perfect Continuous", hasUses: true, levels: ["B2", "C1", "C2"] }
+        ],
+        sections: tensesSections
+      },
+      "Future Tenses": {
+        topics: [
+          { title: "Future Simple", hasUses: true },
+          { title: "Future Continuous", hasUses: true, levels: ["A2", "B1", "B2", "C1", "C2"] },
+          { title: "Future Perfect", hasUses: true, levels: ["B2", "C1", "C2"] },
+          { title: "Future Perfect Continuous", hasUses: false, levels: ["B2", "C1", "C2"] }
+        ],
+        sections: tensesSections
+      },
+      "Other Future Forms": {
+        topics: [
+          { title: "Be going to", hasUses: true }
+        ],
+        sections: tensesSections
+      }
+    },
+    "Verbs": {
+      "Habits and Adaptation": {
+        topics: [
+          { title: "Used to / Be used to / Get used to", hasUses: true, levels: ["A2", "B1", "B2", "C1", "C2"] }
+        ],
+        sections: habitSections
+      },
+      "Auxiliary Verbs": {
+        topics: [
+          { title: "Be / Do / Have", hasUses: false }
+        ],
+        sections: auxiliaryVerbsSections
       },
       "Modal Verbs": {
         topics: [
-            "Can/Could",
-            "May/Might",
-            "Must",
-            "Should",
-            "Will/Would",
-            "Shall",
-            "Have to",
-            "Need to",
-            "Ought to"
+          { title: "Can/Could", hasUses: true },
+          { title: "May/Might", hasUses: true, levels: ["A2", "B1", "B2", "C1", "C2"] },
+          { title: "Must / Have to", hasUses: true },
+          { title: "Should / Ought to", hasUses: true, levels: ["A2", "B1", "B2", "C1", "C2"] },
+          { title: "Will/Would", hasUses: true, levels: ["A2", "B1", "B2", "C1", "C2"] },
+          { title: "Need to", hasUses: true, levels: ["A2", "B1", "B2", "C1", "C2"] },
+          { title: "Modal Perfect", hasUses: true, levels: ["B2", "C1", "C2"] },
+          { title: "Had Better / Would Rather", hasUses: true, levels: ["B1", "B2", "C1", "C2"] },
+          { title: "Be able to / Be allowed to / Be supposed to", hasUses: true, levels: ["B1", "B2", "C1", "C2"] }
         ],
         sections: modalVerbsSections
       },
       "Stative Verbs": {
         topics: [
-            "Thoughts and Opinions",
-            "Feelings and Emotions",
-            "Possession and Relationships",
-            "Senses and Perception",
-            "States and Measurements"
+          { title: "Stative Verbs", hasUses: false, levels: ["B1", "B2", "C1", "C2"] }
         ],
         sections: stativeVerbsSections
       },
       "Irregular Verbs": {
         topics: [
-            "Irregular Verbs"
+          { title: "Irregular Verbs", hasUses: false }
         ],
         sections: irregularVerbsSections
       },
       "Gerunds": {
         topics: [
-            "Gerunds"
+          { title: "Gerunds", hasUses: true, levels: ["A2", "B1", "B2", "C1", "C2"] }
         ],
         sections: gerundsSections
       },
       "Infinitives": {
         topics: [
-            "Infinitives"
+          { title: "Infinitives", hasUses: true, levels: ["A2", "B1", "B2", "C1", "C2"] }
         ],
         sections: infinitiveSections
       },
       "Verb Patterns": {
         topics: [
-            "Verb Patterns"
+          { title: "Verb Patterns", hasUses: false, levels: ["A2", "B1", "B2", "C1", "C2"] }
         ],
         sections: verbPatternsSections
       },
       "Causative": {
         topics: [
-            "Have something done",
-            "Get something done",
-            "Make someone do something",
-            "Let someone do something",
-            "Get someone to do something"
+          { title: "Have / Get something done", hasUses: true, levels: ["B1", "B2", "C1", "C2"] },
+          { title: "Make / Let / Get someone to do something", hasUses: true, levels: ["B1", "B2", "C1", "C2"] }
         ],
         sections: causativeSections
-      },
+      }
     },
-
     "Nouns Determiners Pronouns": {
+      "Other Determiners": {
+        topics: [
+          { title: "Other / Another / The Other / Others", hasUses: false }
+        ],
+        sections: quantifiersSections
+      },
       "Nouns": {
         topics: [
-            "Countable and Uncountable Nouns",
-            "Singular and Plural Nouns",
-            "Irregular Plurals",
-            "Compound Nouns",
-            "Possessive Nouns",
-            "Collective Nouns",
-            "Abstract and Concrete Nouns"
+          { title: "Countable and Uncountable Nouns", hasUses: false },
+          { title: "Singular and Plural Nouns", hasUses: false },
+          { title: "Compound Nouns", hasUses: false }
         ],
         sections: nounsSections
       },
       "Articles": {
         topics: [
-            "Indefinite Articles (A/An)",
-            "Definite Article (The)",
-            "Zero Article",
-            "Articles with Geographical Names"
+          { title: "Indefinite Articles (A/An)", hasUses: true },
+          { title: "Definite Article (The)", hasUses: true },
+          { title: "Zero Article", hasUses: true }
         ],
         sections: articlesSections
       },
       "Quantifiers": {
         topics: [
-            "Some and Any",
-            "Much and Many",
-            "Few and Little",
-            "A Few and A Little",
-            "A Lot of / Lots of",
-            "Enough",
-            "Several",
-            "Both / Either / Neither",
-            "All / Every / Each"
+          { title: "Some and Any", hasUses: false },
+          { title: "Much / Many / A Lot of / Lots of", hasUses: false },
+          { title: "Few / A Few / Little / A Little", hasUses: false, levels: ["A2", "B1", "B2", "C1", "C2"] },
+          { title: "Enough", hasUses: false },
+          { title: "Both / Either / Neither", hasUses: false, levels: ["A2", "B1", "B2", "C1", "C2"] },
+          { title: "All / Every / Each", hasUses: false }
         ],
         sections: quantifiersSections
       },
       "Pronouns": {
         topics: [
-            "Subject Pronouns",
-            "Object Pronouns",
-            "Possessive Pronouns",
-            "Reflexive Pronouns",
-            "Relative Pronouns",
-            "Indefinite Pronouns",
-            "Demonstrative Pronouns",
-            "Interrogative Pronouns"
+          { title: "Subject and Object Pronouns", hasUses: false },
+          { title: "Reflexive Pronouns", hasUses: true, levels: ["A2", "B1", "B2", "C1", "C2"] },
+          { title: "Indefinite Pronouns", hasUses: false, levels: ["A2", "B1", "B2", "C1", "C2"] },
+          { title: "Demonstrative Pronouns", hasUses: true },
+          { title: "Interrogative Pronouns", hasUses: true }
         ],
         sections: pronounsSections
       },
       "Possessives": {
         topics: [
-            "Possessive Adjectives",
-            "Possessive Pronouns",
-            "Possessive 's",
-            "Double Genitive"
+          { title: "Possessive Adjectives and Pronouns", hasUses: false },
+          { title: "Possessive 's", hasUses: false }
         ],
         sections: possessivesSections
       }
     },
-
     "Adjectives Adverbs": {
       "Comparison": {
         topics: [
-            "Comparative Adjectives",
-            "Superlative Adjectives",
-            "Comparative Adverbs",
-            "As ... as",
-            "Less ... than",
-            "The ... the ..."
+          { title: "Comparatives", hasUses: true },
+          { title: "Superlatives", hasUses: true },
+          { title: "As ... as / Less ... than", hasUses: true },
+          { title: "The ... the ...", hasUses: false, levels: ["B1", "B2", "C1", "C2"] }
         ],
         sections: comparisonSections
       },
       "Adverbs": {
         topics: [
-            "Adverbs of Frequency",
-            "Adverbs of Manner",
-            "Adverbs of Time",
-            "Adverbs of Place",
-            "Adverbs of Degree",
-            "Adverbs of Certainty",
-            "Adverbs of Purpose",
-            "Sentence Adverbs"
+          { title: "Adverbs of Frequency", hasUses: false },
+          { title: "Adverbs of Manner", hasUses: false },
+          { title: "Adverbs of Time and Place", hasUses: true },
+          { title: "Adverbs of Degree", hasUses: false },
+          { title: "Adverbs of Certainty", hasUses: true }
         ],
-        sections: adverbsSections 
+        sections: adverbsSections
       },
       "Adjectives": {
         topics: [
-            "Descriptive Adjectives",
-            "Quantitative Adjectives",
-            "Demonstrative Adjectives",
-            "Possessive Adjectives",
-            "Distributive Adjectives",
-            "Interrogative Adjectives",
-            "Participial Adjectives (-ed / -ing)",
-            "Compound Adjectives"
+          { title: "Descriptive Adjectives", hasUses: false },
+          { title: "Participial Adjectives (-ed / -ing)", hasUses: false, levels: ["A2", "B1", "B2", "C1", "C2"] },
+          { title: "Compound Adjectives", hasUses: false, levels: ["B1", "B2", "C1", "C2"] }
         ],
-        sections: adjectivesSections 
+        sections: adjectivesSections
       },
       "Intensifiers & Mitigators": {
         topics: [
-            "Very / Really / Extremely",
-            "Quite / Rather / Fairly",
-            "Too / Enough",
-            "So / Such"
+          { title: "Very / Really / Extremely", hasUses: false },
+          { title: "Quite / Rather / Fairly", hasUses: false, levels: ["A2", "B1", "B2", "C1", "C2"] },
+          { title: "Too / Enough", hasUses: true, levels: ["A2", "B1", "B2", "C1", "C2"] },
+          { title: "So / Such", hasUses: false, levels: ["A2", "B1", "B2", "C1", "C2"] }
         ],
         sections: intensifiersMitigatorsSections
       }
     },
-
     "Prepositions": {
       "Prepositions of Time": {
         topics: [
-            "At / On / In",
-            "For / Since",
-            "By / Until",
-            "During",
-            "From ... To"
+          { title: "At / On / In", hasUses: true },
+          { title: "For / Since", hasUses: true, levels: ["A2", "B1", "B2", "C1", "C2"] },
+          { title: "By / Until", hasUses: true, levels: ["A2", "B1", "B2", "C1", "C2"] },
+          { title: "During / From ... To", hasUses: true, levels: ["A2", "B1", "B2", "C1", "C2"] }
         ],
         sections: prepositionsOfTimeSections
       },
       "Prepositions of Place": {
         topics: [
-            "At / On / In",
-            "Above / Over",
-            "Below / Under",
-            "Between / Among",
-            "Behind / In Front of",
-            "Beside / Next to"
+          { title: "At / On / In", hasUses: true },
+          { title: "Above / Over / Below / Under", hasUses: true },
+          { title: "Between / Among", hasUses: true },
+          { title: "Behind / In Front of", hasUses: true },
+          { title: "Beside / Next to", hasUses: false }
         ],
         sections: prepositionsOfPlaceSections
       },
       "Prepositions of Movement and Direction": {
         topics: [
-            "To / Into",
-            "Onto / On",
-            "Across / Through",
-            "Along",
-            "Towards",
-            "Out of",
-            "From"
+          { title: "To / Into / Onto", hasUses: true },
+          { title: "Across / Through / Along", hasUses: true },
+          { title: "From / Out of / Towards", hasUses: true }
         ],
-        sections: prepositionsOfMovementAndDirectionSections 
+        sections: prepositionsOfMovementAndDirectionSections
       },
       "Prepositions of Manner, Means and Instrument": {
         topics: [
-          "By",
-          "With",
-          "Without",
-          "Like",
-          "As"
+          { title: "By / With / Without", hasUses: true },
+          { title: "Like / As", hasUses: true }
         ],
         sections: prepositionsOfMannerMeansAndInstrumentSections
       },
       "Dependent Prepositions": {
         topics: [
-          "Prepositions after Verbs",
-          "Prepositions after Adjectives",
-          "Prepositions after Nouns"
+          { title: "Prepositions after Verbs", hasUses: false, levels: ["B1", "B2", "C1", "C2"] },
+          { title: "Prepositions after Adjectives", hasUses: false, levels: ["B1", "B2", "C1", "C2"] },
+          { title: "Prepositions after Nouns", hasUses: false, levels: ["B1", "B2", "C1", "C2"] }
         ],
         sections: dependentPrepositionsSections
-      },
-      "Other Prepositions": {
-        topics: [
-          "Prepositions of Comparison",
-          "Prepositions of Contrast and Exception",
-          "Compound Prepositions",
-          "Prepositional Phrases"
-        ],
-        sections: otherPrepositionsSections
       }
     },
-
     "Sentence Structure & Syntax": {
+      "Clauses": {
+        topics: [
+          { title: "Noun Clauses", hasUses: false, levels: ["B1", "B2", "C1", "C2"] }
+        ],
+        sections: nounClausesSections
+      },
       "Sentence Types": {
         topics: [
-          "Affirmative Sentences",
-          "Negative Sentences",
-          "Yes/No Questions",
-          "Wh-Questions",
-          "Question Tags",
-          "Indirect Questions",
-          "Negative Questions"
+          { title: "Affirmative and Negative Sentences", hasUses: false },
+          { title: "Yes/No Questions", hasUses: true },
+          { title: "Wh-Questions", hasUses: true },
+          { title: "Question Tags", hasUses: true, levels: ["A2", "B1", "B2", "C1", "C2"] },
+          { title: "Indirect Questions", hasUses: true, levels: ["B1", "B2", "C1", "C2"] },
+          { title: "Imperative Sentences", hasUses: true },
+          { title: "Short Answers", hasUses: false }
         ],
-        sections : sentenceTypesSections
+        sections: sentenceTypesSections
       },
       "Word Order": {
         topics: [
-          "Basic Sentence Structure",
-          "Subject-Verb Agreement",
-          "Adjective Order",
-          "Adverb Placement",
-          "Word Order in Questions",
-          "There is / There are",
-          "It is / It was"
+          { title: "Basic Sentence Structure", hasUses: false },
+          { title: "Subject-Verb Agreement", hasUses: false },
+          { title: "Adjective Order", hasUses: false },
+          { title: "Adverb Placement", hasUses: false },
+          { title: "There is / There are", hasUses: true },
+          { title: "It is / It was", hasUses: true },
+          { title: "Direct and Indirect Objects", hasUses: false }
         ],
         sections: wordOrderSections
       },
       "Conditionals": {
         topics: [
-          "Zero Conditional",
-          "First Conditional",
-          "Second Conditional",
-          "Third Conditional",
-          "Mixed Conditionals",
-          "Unless",
-          "Wish / If Only"
+          { title: "Zero Conditional", hasUses: true, levels: ["A2", "B1", "B2", "C1", "C2"] },
+          { title: "First Conditional", hasUses: true, levels: ["A2", "B1", "B2", "C1", "C2"] },
+          { title: "Second Conditional", hasUses: true, levels: ["B1", "B2", "C1", "C2"] },
+          { title: "Third Conditional", hasUses: true, levels: ["B2", "C1", "C2"] },
+          { title: "Mixed Conditionals", hasUses: true, levels: ["B2", "C1", "C2"] },
+          { title: "Unless and Other Conditional Expressions", hasUses: true, levels: ["B2", "C1", "C2"] },
+          { title: "Wish / If Only", hasUses: true, levels: ["B1", "B2", "C1", "C2"] }
         ],
         sections: conditionalsSections
       },
       "Passive Voice": {
         topics: [
-          "Basic Passive Structure",
-          "Present Passive",
-          "Past Passive",
-          "Future Passive",
-          "Present Perfect Passive",
-          "Modal Passive",
-          "By + Agent",
-          "Passive without an Agent",
-          "Passive in Reporting Structures"
+          { title: "Present Passive", hasUses: false, levels: ["A2", "B1", "B2", "C1", "C2"] },
+          { title: "Past Passive", hasUses: false, levels: ["A2", "B1", "B2", "C1", "C2"] },
+          { title: "Future Passive", hasUses: false, levels: ["B1", "B2", "C1", "C2"] },
+          { title: "Present Perfect Passive", hasUses: false, levels: ["B1", "B2", "C1", "C2"] },
+          { title: "Modal Passive", hasUses: false, levels: ["B1", "B2", "C1", "C2"] }
         ],
         sections: passiveVoiceSections
-      }
-      ,
+      },
       "Reported Speech": {
         topics: [
-          "Reported Statements",
-          "Reported Questions",
-          "Reported Commands",
-          "Reported Requests",
-          "Reported Advice"
+          { title: "Reported Statements", hasUses: false, levels: ["B1", "B2", "C1", "C2"] },
+          { title: "Reported Questions", hasUses: false, levels: ["B1", "B2", "C1", "C2"] },
+          { title: "Reported Commands / Requests / Advice", hasUses: true, levels: ["B1", "B2", "C1", "C2"] }
         ],
         sections: reportedSpeechSections
       },
       "Relative Clauses": {
         topics: [
-          "Defining Relative Clauses",
-          "Non-defining Relative Clauses",
-          "Relative Pronouns",
-          "Reduced Relative Clauses"
+          { title: "Defining and Non-defining Relative Clauses", hasUses: false, levels: ["B1", "B2", "C1", "C2"] },
+          { title: "Relative Pronouns", hasUses: false, levels: ["B1", "B2", "C1", "C2"] }
         ],
         sections: relativeClausesSections
-      }
-      ,
-      "Clauses": {
-        topics: [
-          "Noun Clauses",
-          "Adverbial Clauses",
-          "Clauses of Purpose",
-          "Clauses of Result",
-          "Clauses of Concession",
-          "Clauses of Reason",
-          "Clauses of Time",
-          "Clauses of Condition"
-        ],
-        sections: clausesSections
       },
       "Conjunctions & Connectors": {
         topics: [
-          "Coordinating Conjunctions",
-          "Subordinating Conjunctions",
-          "Linking Words",
-          "Contrast Connectors",
-          "Cause and Effect Connectors",
-          "Addition and Sequence Connectors"
+          { title: "Basic Conjunctions", hasUses: false },
+          { title: "Contrast Connectors", hasUses: false, levels: ["A2", "B1", "B2", "C1", "C2"] },
+          { title: "Cause and Effect Connectors", hasUses: true, levels: ["A2", "B1", "B2", "C1", "C2"] },
+          { title: "Addition and Sequence Connectors", hasUses: true },
+          { title: "Purpose Connectors", hasUses: false, levels: ["A2", "B1", "B2", "C1", "C2"] },
+          { title: "Time Connectors", hasUses: true, levels: ["A2", "B1", "B2", "C1", "C2"] }
         ],
         sections: conjunctionsConnectorsSections
       },
       "Inversion & Emphasis": {
         topics: [
-          "Inversion after Negative Adverbials",
-          "Inversion in Conditionals",
-          "Cleft Sentences",
-          "Emphatic Do",
-          "Fronting"
+          { title: "Emphatic Do", hasUses: true, levels: ["B1", "B2", "C1", "C2"] }
         ],
-        sections: inversionEmphasisSections 
+        sections: inversionEmphasisSections
       },
       "Ellipsis & Substitution": {
         topics: [
-          "Ellipsis",
-          "Substitution",
-          "So / Neither",
-          "Do / So / One as Substitutes"
+          { title: "So / Neither", hasUses: true, levels: ["A2", "B1", "B2", "C1", "C2"] },
+          { title: "Do / So / One as Substitutes", hasUses: false, levels: ["B1", "B2", "C1", "C2"] }
         ],
-        sections: ellipsisSubstitutionSections 
+        sections: ellipsisSubstitutionSections
       }
     }
   }
