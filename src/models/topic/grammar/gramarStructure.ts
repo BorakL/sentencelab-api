@@ -1,4 +1,5 @@
 import type { SectionType } from "../../../types/grammarSectionSchemas.js";
+import type { LevelType } from "../../../types/sharedTypes.js";
 
 const tensesSections = [
     "howToForm",
@@ -238,13 +239,13 @@ const ellipsisSubstitutionSections = [
 ] as const satisfies readonly SectionType[]
 
 // Replace this local alias with the shared LevelType import if available.
-type LevelType = "A1" | "A2" | "B1" | "B2" | "C1" | "C2";
+type FlexibleLevelType = LevelType | Uppercase<LevelType>;
 
 export type GrammarTopic = {
     title: string;
     hasUses: boolean;
     // Omitted: all CEFR levels; specified levels are practice recommendations.
-    levels?: LevelType[];
+    levels?: FlexibleLevelType[];
 };
 
 type GrammarSubcategory = {
