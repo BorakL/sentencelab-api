@@ -4,14 +4,21 @@ import type { z, infer as ZodInfer } from "zod";
 
 import {
     topicCreateInputZodSchema,
-    topicTranslationsZodSchema,
-    topicZodSchema
+    topicTranslationZodSchema,
+    topicZodSchema,
+    usesTranslationZodSchema,
+    usesZodSchema
 } from "./topicZodSchemas.js";
 
 
 /////////////// SUBSCHEMAS TYPES ///////////////
 
-export interface ITopicTranslations extends z.infer<typeof topicTranslationsZodSchema> {};
+export interface ITopicUse extends z.infer<typeof usesZodSchema> {};
+export interface IUsesTranslation
+    extends z.infer<typeof usesTranslationZodSchema> {}
+
+export interface ITopicTranslation
+    extends z.infer<typeof topicTranslationZodSchema> {}
 
 /////////////// MAIN (SCHEMA) INTERFACE ///////////////
 

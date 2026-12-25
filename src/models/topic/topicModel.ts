@@ -1,6 +1,6 @@
 import mongoose, { Schema } from "mongoose";
-import type { ITopicDoc, ITopicModel } from "./topicTypes.js";
-import { sectionSchema, topicTranslationsSchema } from "./topicSubschemas.js";
+import type { ITopicDoc, ITopicModel, ITopicUse } from "./topicTypes.js";
+import { sectionSchema, topicTranslationSchema } from "./topicSubschemas.js";
 import slugify from "slugify";
 import { commonMistakesSchema, comparisonSchema, examplesSchema, formationSchema, howToFormSchema, learningTipsSchema, patternsSchema, stagesSchema, typesSchema, usesSchema } from "./sections/schemas.js";
 
@@ -29,12 +29,21 @@ const topicSchema = new mongoose.Schema({
         required: true,
         trim: true
     },
+    sections: [sectionSchema],
+    uses: {
+        type: [usesSchema],
+        default: undefined,
+        validate: {
+            validator: (value?: ITopicUse[]) =>
+                value === undefined || value.length > 0,
+            message: "Uses must contain at least one item."
+        }
+    },
     translations: {
         type: Map,
-        of: topicTranslationsSchema,
-        default: {}
-    },
-    sections: [sectionSchema]
+        of: topicTranslationSchema,
+        default: undefined
+    }
 },{
     timestamps: true
 })
