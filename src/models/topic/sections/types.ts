@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { commonMistakesZodSchema, comparisonZodSchema, examplesZodSchema, formationZodSchema, howToFormZodSchema, learningTipsZodSchema, patternsZodSchema, stagesZodSchema, typesZodSchema, usesZodSchema } from "./sectionsZodSchemas.js";
+import type { commonMistakesZodSchema, comparisonZodSchema, examplesZodSchema, formationZodSchema, howToFormZodSchema, learningTipsZodSchema, patternsZodSchema, stagesZodSchema, typesZodSchema } from "./sectionsZodSchemas.js";
 
 // Examples
 export type IExamples = z.infer<typeof examplesZodSchema>;
@@ -12,9 +12,6 @@ export type IStages = z.infer<typeof stagesZodSchema>;
 
 // How to form
 export type IHowToForm = z.infer<typeof howToFormZodSchema>;
-
-// Uses
-export type IUses = z.infer<typeof usesZodSchema>;
 
 // Formation
 export type IFormation = z.infer<typeof formationZodSchema>;

@@ -18,7 +18,7 @@ export const examplesTranslationZodSchema =
 export const learningTipsTranslationZodSchema =
     sectionTranslationBaseZodSchema.extend({
         type: z.literal("learningTips"),
-        tips: z.array(
+        learningTips: z.array(
             z.object({
                 title: translatedText.optional(),
                 tip: translatedText
@@ -106,7 +106,7 @@ export const comparisonTranslationZodSchema =
 export const commonMistakesTranslationZodSchema =
     sectionTranslationBaseZodSchema.extend({
         type: z.literal("commonMistakes"),
-        mistakes: z.array(
+        commonMistakes: z.array(
             z.object({
                 explanation: translatedText.optional()
             })

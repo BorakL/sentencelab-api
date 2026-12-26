@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 import type { ITopicUse } from "./topicTypes.js";
-import { commonMistakesTranslationSchema, comparisonTranslationSchema, examplesTranslationSchema, formationTranslationSchema, howToFormTranslationSchema, learningTipsTranslationSchema, patternsTranslationSchema, sectionTranslationBaseSchema, stagesTranslationSchema, typesTranslationSchema } from "./sections/translations/schemas.js";
+import { sectionTranslationBaseSchema, sectionTranslationSchemas } from "./sections/translations/sectionSchemas.js";
 
 
 export const sectionSchema = new mongoose.Schema(
@@ -15,7 +15,7 @@ export const sectionSchema = new mongoose.Schema(
     }
 );
 
-export const usesSchema = new mongoose.Schema<ITopicUse>({
+export const useSchema = new mongoose.Schema<ITopicUse>({
     title: {
         type: String,
         trim: true,
@@ -49,8 +49,7 @@ export const usesSchema = new mongoose.Schema<ITopicUse>({
 });
 
 
-export const usesTranslationSchema =
-    new mongoose.Schema(
+export const useTranslationSchema = new mongoose.Schema(
         {
             useId: {
                 type: mongoose.Schema.Types.ObjectId,
@@ -75,8 +74,7 @@ export const usesTranslationSchema =
     );
 
 
-export const topicTranslationSchema =
-    new mongoose.Schema(
+export const topicTranslationSchema = new mongoose.Schema(
         {
             title: {
                 type: String,
@@ -89,7 +87,7 @@ export const topicTranslationSchema =
                 required: true
             },
             uses: {
-                type: [usesTranslationSchema],
+                type: [useTranslationSchema],
                 default: undefined
             },
             sections: {
@@ -104,13 +102,8 @@ export const topicTranslationSchema =
 
 const sectionsPath = topicTranslationSchema.path<mongoose.Schema.Types.DocumentArray>("sections");
 
-sectionsPath.discriminator("examples", examplesTranslationSchema);
-sectionsPath.discriminator("learningTips", learningTipsTranslationSchema);
-sectionsPath.discriminator("stages", stagesTranslationSchema);
-sectionsPath.discriminator("howToForm", howToFormTranslationSchema);
-sectionsPath.discriminator("uses", usesTranslationSchema);
-sectionsPath.discriminator("formation", formationTranslationSchema);
-sectionsPath.discriminator("types", typesTranslationSchema);
-sectionsPath.discriminator("comparison", comparisonTranslationSchema);
-sectionsPath.discriminator("commonMistakes", commonMistakesTranslationSchema);
-sectionsPath.discriminator("patterns", patternsTranslationSchema);
+Object.entries(sectionTranslationSchemas).forEach(
+    ([type, schema]) => {
+        sectionsPath.discriminator(type, schema);
+    }
+);

@@ -2,11 +2,13 @@
 import { z } from "zod";
 import { sectionZodSchema } from "./sections/sectionsZodSchemas.js";
 import {sectionTranslationZodSchema} from "./sections/translations/sectionTranslationZodSchemas.js";
+import { objectIdZodSchema } from "../../utils/zodSchemas.js";
+import { TRANSLATION_LANGUAGE } from "../../types/grammarTypes.js";
 
 
 /////////////// SUBSCHEMAS ///////////////
 
-export const usesZodSchema = z.object({
+export const useZodSchema = z.object({
     title: z.string().trim().min(1),
     description: z.string().trim().min(1),
     examples: z.array(z.string().trim().min(1)).min(1),
@@ -15,41 +17,38 @@ export const usesZodSchema = z.object({
 });
 
 export const usesTranslationZodSchema =
-    usesZodSchema.pick({
+    useZodSchema.pick({
         title: true,
         description: true,
         examples: true
     }).extend({
-        useId: z.string().min(1)
+        useId: objectIdZodSchema
     });
 
 
 export const topicTranslationZodSchema = z.object({
     title: z.string().trim().min(1),
-
     explanation: z.string().trim().min(1),
-
     uses: z.array(
-        usesTranslationZodSchema
-    ).min(1).optional(),
-
+            usesTranslationZodSchema
+        ).min(1).optional(),
     sections: z.array(
-        sectionTranslationZodSchema
-    )
+            sectionTranslationZodSchema
+        )
 });
 
 /////////////// MAIN SCHEMA ///////////////
 
 export const topicZodSchema = z.object({
-    title: z.string().min(1),
-    categoryId: z.string().regex(/^[0-9a-fA-F]{24}$/, "Invalid category ID"),
-    explanation: z.string(),
-    generationPrompt: z.string(),
-    slug: z.string().optional(),
+    title: z.string().trim().min(1),
+    categoryId: objectIdZodSchema,
+    explanation: z.string().trim().min(1),
+    generationPrompt: z.string().trim().min(1),
+    slug: z.string().trim().min(1).optional(),
     sections: z.array(sectionZodSchema).min(1),
-    uses: z.array(usesZodSchema).min(1).optional(),
-    translations: z.record(
-        z.string(),
+    uses: z.array(useZodSchema).min(1).optional(),
+    translations: z.partialRecord(
+        z.enum(TRANSLATION_LANGUAGE),
         topicTranslationZodSchema
     ).optional()
 });
@@ -58,7 +57,7 @@ export const topicZodSchema = z.object({
 /////////////// PARAMS SCHEMAS ///////////////
 
 export const topicCreateInputZodSchema = z.object({
-    categoryId: z.string().regex(/^[0-9a-fA-F]{24}$/, "Invalid category ID"),
+    categoryId: objectIdZodSchema,
     topicTitle: z.string().trim().min(1)
 });
 

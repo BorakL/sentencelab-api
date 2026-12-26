@@ -35,7 +35,7 @@ export const examplesTranslationSchema = new mongoose.Schema(
 // Learning Tips
 export const learningTipsTranslationSchema = new mongoose.Schema(
     {
-        tips: [
+        learningTips: [
             {
                 _id: false,
                 title: {
@@ -207,7 +207,7 @@ export const comparisonTranslationSchema = new mongoose.Schema(
 // Common Mistakes
 export const commonMistakesTranslationSchema = new mongoose.Schema(
     {
-        mistakes: [
+        commonMistakes: [
             {
                 _id: false,
                 explanation: {
@@ -240,3 +240,16 @@ export const patternsTranslationSchema = new mongoose.Schema(
     },
     { _id: false }
 );
+
+
+export const sectionTranslationSchemas = {
+    examples: examplesTranslationSchema,
+    learningTips: learningTipsTranslationSchema,
+    stages: stagesTranslationSchema,
+    howToForm: howToFormTranslationSchema,
+    formation: formationTranslationSchema,
+    types: typesTranslationSchema,
+    comparison: comparisonTranslationSchema,
+    commonMistakes: commonMistakesTranslationSchema,
+    patterns: patternsTranslationSchema
+} as const;

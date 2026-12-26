@@ -1,5 +1,8 @@
 import { z } from "zod";
 
+const exampleText = z.string().trim().min(1);
+const examplesArray = z.array(exampleText).min(1);
+
 // Section Base
 const sectionBaseZodSchema = z.object({
     title: z.string().trim().min(1).optional()
@@ -8,13 +11,13 @@ const sectionBaseZodSchema = z.object({
 // Examples
 export const examplesZodSchema = sectionBaseZodSchema.extend({
     type: z.literal("examples"),
-    examples: z.array(z.string()).min(1)
+    examples: examplesArray
 });
 
 
 // Learning tips
 const learningTipZodSchema = z.object({
-    title: z.string().trim().min(1).optional(),
+    title: exampleText.optional(),
     tip: z.string().trim().min(1),
     correct: z.string().trim().min(1).optional(),
     wrong: z.string().trim().min(1).optional()
@@ -35,7 +38,7 @@ const stageZodSchema = z.object({
 export const stagesZodSchema = sectionBaseZodSchema.extend({
     type: z.literal("stages"),
     stages: z.array(stageZodSchema).min(1),
-    examples: z.array(z.string()).min(1)
+    examples: examplesArray
 });
 
 
@@ -50,44 +53,39 @@ const structurePartZodSchema = z.object({
 
 const sentenceStructureZodSchema = z.object({
     parts: z.array(structurePartZodSchema).min(1),
-    examples: z.array(z.string()).min(1)
+    examples: examplesArray
 });
 
 export const howToFormZodSchema = sectionBaseZodSchema.extend({
     type: z.literal("howToForm"),
-    affirmative: z.array(sentenceStructureZodSchema).optional(),
-    negative: z.array(sentenceStructureZodSchema).optional(),
-    interrogative: z.array(sentenceStructureZodSchema).optional()
-});
-
-
-// Uses
-const useZodSchema = z.object({
-    title: z.string().trim().min(1),
-    description: z.string().trim().min(1),
-    examples: z.array(z.string()).min(1)
-});
-
-export const usesZodSchema = sectionBaseZodSchema.extend({
-    type: z.literal("uses"),
-    uses: z.array(useZodSchema).min(1)
-});
+    affirmative: z.array(sentenceStructureZodSchema).min(1).optional(),
+    negative: z.array(sentenceStructureZodSchema).min(1).optional(),
+    interrogative: z.array(sentenceStructureZodSchema).min(1).optional()
+}).refine(
+        data =>
+            (data.affirmative?.length ?? 0) > 0 ||
+            (data.negative?.length ?? 0) > 0 ||
+            (data.interrogative?.length ?? 0) > 0,
+        {
+            message: "At least one sentence form is required."
+        }
+    );
 
 
 // Formation
 export const formationZodSchema = sectionBaseZodSchema.extend({
     type: z.literal("formation"),
     rule: z.string().trim().min(1),
-    examples: z.array(z.string()).min(1)
+    examples: examplesArray
 });
 
 
 // Types
 const typeZodSchema = z.object({
-    title: z.string(),
+    title: z.string().trim().min(1),
     description: z.string().trim().min(1),
     structure: z.string().trim().min(1).optional(),
-    examples: z.array(z.string()).min(1)
+    examples: examplesArray
 });
 
 export const typesZodSchema = sectionBaseZodSchema.extend({
@@ -102,9 +100,9 @@ export const comparisonZodSchema = sectionBaseZodSchema.extend({
     title: z.string().trim().min(1),
     description: z.string().trim().min(1).optional(),
     items: z.array(z.object({
-        label: z.string(),
+        label: z.string().trim().min(1),
         description: z.string().trim().min(1).optional(),
-        examples: z.array(z.string()).min(1)
+        examples: examplesArray
     })).min(1)
 });
 
@@ -126,7 +124,7 @@ export const commonMistakesZodSchema = sectionBaseZodSchema.extend({
 const patternZodSchema = z.object({
     structure: z.string().trim().min(1),
     description: z.string().trim().min(1).optional(),
-    examples: z.array(z.string()).min(1)
+    examples: examplesArray
 });
 
 export const patternsZodSchema = sectionBaseZodSchema.extend({
@@ -142,7 +140,6 @@ export const sectionZodSchema = z.discriminatedUnion("type", [
     learningTipsZodSchema,
     stagesZodSchema,
     howToFormZodSchema,
-    usesZodSchema,
     formationZodSchema,
     typesZodSchema,
     comparisonZodSchema,

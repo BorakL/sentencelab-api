@@ -127,39 +127,6 @@ howToFormSchema.pre("validate", function () {
     }
 });
 
-
-// Uses
-export const useSchema = new Schema({
-    title: {
-        type: String,
-        required: true
-    },
-    description: {
-        type: String,
-        required: true
-    },
-    examples: {
-        type: [String],
-        required: true,
-        validate: {
-            validator: (value: string[]) => value.length >= 1,
-            message: "At least one example of use is required."
-        }
-    }
-}, { _id: false });
-
-export const usesSchema = new Schema({
-    uses: {
-        type: [useSchema],
-        required: true,
-        validate: {
-            validator: (value: unknown[]) => value.length >= 1,
-            message: "At least one use is required."
-        }
-    }
-}, { _id: false });
-
-
 // Formation
 export const formationSchema = new Schema({
     rule: {

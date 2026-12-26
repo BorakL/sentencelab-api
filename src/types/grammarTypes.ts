@@ -60,3 +60,12 @@ export const SENTENCE_TYPES = [
   "functional"
 ] as const;
 export type SentenceType = (typeof SENTENCE_TYPES)[number];
+
+
+export const TRANSLATION_LANGUAGE = [
+  "sr",
+  "de",
+  "es",
+  "ru"
+] as const;
+export type TranslationLanguageType = (typeof TRANSLATION_LANGUAGE)[number];
