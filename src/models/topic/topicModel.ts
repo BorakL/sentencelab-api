@@ -1,5 +1,5 @@
 import mongoose, { Schema } from "mongoose";
-import type { ITopicDoc, ITopicModel } from "./topicTypes.js";
+import type { ITopicDoc, ITopicModel, ITopicUse } from "./topicTypes.js";
 import { sectionSchema, topicTranslationSchema, useSchema } from "./topicSubschemas.js";
 import slugify from "slugify";
 import { commonMistakesSchema, comparisonSchema, examplesSchema, formationSchema, howToFormSchema, learningTipsSchema, patternsSchema, stagesSchema, typesSchema } from "./sections/schemas.js";
@@ -39,8 +39,16 @@ const topicSchema = new mongoose.Schema({
         }
     },
     uses: {
-        type: [useSchema],
-        default: undefined
+        uses: {
+            type: [useSchema],
+            default: undefined,
+            validate: {
+                validator: (value?: ITopicUse[]) =>
+                    value === undefined ||
+                    (Array.isArray(value) && value.length > 0),
+                message: "Uses must contain at least one item."
+            }
+        }
     },
     translations: {
         type: Map,
@@ -59,7 +67,7 @@ topicSchema.index(
 topicSchema.pre("validate", function () {
     if (
         this.title &&
-        (this.isNew || this.isModified("title"))
+        (this.isNew || this.isModified("title") || !this.slug)
     ) {
         this.slug = slugify(this.title, {
             lower: true,

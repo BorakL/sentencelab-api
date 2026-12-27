@@ -15,38 +15,42 @@ class TopicService {
         this.repository = repository
     }
 
-    async createTopic(params: ITopicCreateInput){
-        // 1. Validate creation parameters
-        const validatedParams = topicCreateInputZodSchema.parse(params)
+    // async createTopic(params: ITopicCreateInput){
+    //     // 1. Validate creation parameters
+    //     const validatedParams = topicCreateInputZodSchema.parse(params)
 
-        // 2. Retrieve the category
-        const categoryRepository = new CategoryRepository()
-        const categoryService = new CategoryService(categoryRepository)
-        const category = await categoryService.getCategoryById(
-            validatedParams.categoryId
-        );
-        if (!category) {
-            throw new NotFoundError("Category not found.");
-        }
+    //     // 2. Retrieve the category
+    //     const categoryRepository = new CategoryRepository()
+    //     const categoryService = new CategoryService(categoryRepository)
+    //     const category = await categoryService.getCategoryById(
+    //         validatedParams.categoryId
+    //     );
+    //     if (!category) {
+    //         throw new NotFoundError("Category not found.");
+    //     }
 
-        // 3. Validate AI generation parameters
-        const validatedGenerationParams = topicGenerationInputZodSchema.parse({
-            categoryTitle: category.title,
-            topicTitle: validatedParams.topicTitle
-        })
+    //     // 3. Validate AI generation parameters
+    //     const validatedGenerationParams = topicGenerationInputZodSchema.parse({
+    //         categoryTitle: category.title,
+    //         topicTitle: validatedParams.topicTitle
+    //     })
 
-        // 4. Generate topic content
-        const generatedTopic = await generateTopic(validatedGenerationParams);
+    //     // 4. Generate topic content
+    //     const generatedTopic = await generateTopic(validatedGenerationParams);
 
-        // 5. Validate topic data before database insertion
-        const validatedData = topicZodSchema.parse({
-            ...generatedTopic,
-            categoryId: validatedParams.categoryId,
-            title: validatedParams.topicTitle
-        });
+    //     // 5. Validate topic data before database insertion
+    //     const validatedData = topicZodSchema.parse({
+    //         ...generatedTopic,
+    //         categoryId: validatedParams.categoryId,
+    //         title: validatedParams.topicTitle
+    //     });
 
-        // 6. Create the topic document
-        return await this.repository.createOne(validatedData);
+    //     // 6. Create the topic document
+    //     return await this.repository.createOne(validatedData);
+    // }
+
+    async createTopic(params: ITopic){
+        return await this.repository.createOne(params)
     }
 
 

@@ -1,10 +1,16 @@
 import mongoose from "mongoose";
 import type { ITopicUse } from "./topicTypes.js";
 import { sectionTranslationBaseSchema, sectionTranslationSchemas } from "./sections/translations/sectionSchemas.js";
+import { SECTION_TYPES } from "../../types/grammarSectionSchemas.js";
 
 
 export const sectionSchema = new mongoose.Schema(
     {
+        type: {
+            type: String,
+            enum: SECTION_TYPES,
+            required: true
+        },
         title: {
             type: String,
             trim: true
