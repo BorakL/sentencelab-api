@@ -1,5 +1,5 @@
 import type { QueryFilter } from "mongoose";
-import type { ITopic, ITopicCreateInput } from "../../models/topic/topicTypes.js";
+import type { ITopic, ITopicCreateInput, ITopicTranslation } from "../../models/topic/topicTypes.js";
 import type TopicRepository from "./topicRepository.js";
 import CategoryService from "../category/categoryService.js";
 import CategoryRepository from "../category/categoryRepository.js";
@@ -8,6 +8,8 @@ import { topicCreateInputZodSchema, topicZodSchema } from "../../models/topic/to
 import { generateTopic } from "../../generation/generators/topicGenerator.js";
 import { topicGenerationInputZodSchema } from "../../generation/schemas/topicZodSchemas.js";
 import type { IPaginationQueryType } from "../../types/sharedTypes.js";
+import { validateTopicTranslation } from "../../utils/validateTopicTranslation.js"; 
+import { ValidationError } from "../../errors/validationError.js";
 
 class TopicService {
     private repository:TopicRepository;
@@ -72,10 +74,34 @@ class TopicService {
     }
 
 
-    async updateTopic(id:string, data: Partial<ITopic>){
-        return await this.repository.updateById(id, data)
+    async updateTopic(
+        id: string,
+        data: Partial<Omit<ITopic, "translations">>
+    ) {
+        return await this.repository.updateById(id, data);
     }
 
+    async updateTopicTranslation(
+        id: string,
+        language: string,
+        translation: ITopicTranslation
+    ){
+        const topic = await this.repository.findById(id);
+        if(!topic){
+            throw new NotFoundError("Topic not found.");
+        }
+
+        const isValid = validateTopicTranslation(topic, translation);
+        if(!isValid){
+            throw new ValidationError("Translation does not match the original topic.");
+        }
+
+        return await this.repository.updateById(id, {
+            $set: {
+                [`translations.${language}`]: translation
+            }
+        })
+    }
 
     async deleteTopic(id:string){
         return await this.repository.deleteById(id)

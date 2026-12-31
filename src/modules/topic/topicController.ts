@@ -1,7 +1,7 @@
 import type { NextFunction, Request, Response } from "express";
 import TopicService from "./topicService.js";
 import TopicRepository from "./topicRepository.js";
-import { topicQueryZodSchema } from "../../models/topic/topicZodSchemas.js";
+import { topicQueryZodSchema, topicTranslationParamsZodSchema, topicTranslationZodSchema } from "../../models/topic/topicZodSchemas.js";
 import { escapeRegex } from "../../utils/expressionUtils.js";
 import { paginationQueryZodSchema } from "../../types/sharedZodSchemas.js";
 
@@ -80,6 +80,20 @@ class TopicController {
             const{id} = req.params;
             const topic = await this.service.updateTopic(id,req.body)
             res.status(201).json({
+                success: true,
+                data: topic
+            })
+        }catch(error){
+            next(error)
+        }
+    }
+
+    async updateTopicTranslation(req:Request, res:Response, next:NextFunction){
+        try{
+            const {id, language} = topicTranslationParamsZodSchema.parse(req.params);
+            const transaltion = topicTranslationZodSchema.parse(req.body);
+            const topic = await this.service.updateTopicTranslation(id, language, transaltion);
+            res.status(200).json({
                 success: true,
                 data: topic
             })

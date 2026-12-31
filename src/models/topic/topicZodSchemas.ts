@@ -61,6 +61,14 @@ export const topicCreateInputZodSchema = z.object({
     topicTitle: z.string().trim().min(1)
 });
 
+export const topicTranslationParamsZodSchema = z.object({
+    id: z.string().regex(
+        /^[0-9a-fA-F]{24}$/,
+        "Invalid Topic ID"
+    ),
+    language: z.enum(TRANSLATION_LANGUAGE)
+});
+
 
 /////////////// QUERY SCHEMAS ///////////////
 

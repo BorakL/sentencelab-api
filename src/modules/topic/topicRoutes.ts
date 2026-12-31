@@ -42,6 +42,13 @@ router.patch(
         topicController.updateTopic(req, res, next)
 );
 
+router.put(
+    "/:id/translations/:language",
+    validateObjectId,
+    (req, res, next) =>
+        topicController.updateTopicTranslation(req,res,next)
+)
+
 
 /////////////// DELETE TOPIC ///////////////
 

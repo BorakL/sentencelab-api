@@ -39,15 +39,13 @@ const topicSchema = new mongoose.Schema({
         }
     },
     uses: {
-        uses: {
-            type: [useSchema],
-            default: undefined,
-            validate: {
-                validator: (value?: ITopicUse[]) =>
-                    value === undefined ||
-                    (Array.isArray(value) && value.length > 0),
-                message: "Uses must contain at least one item."
-            }
+        type: [useSchema],
+        default: undefined,
+        validate: {
+            validator: (value?: ITopicUse[]) =>
+                value === undefined ||
+                (Array.isArray(value) && value.length > 0),
+            message: "Uses must contain at least one item."
         }
     },
     translations: {
