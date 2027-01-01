@@ -1,6 +1,7 @@
 import type { QueryFilter } from "mongoose";
 import type SentenceTransformationRepository from "./sentenceTransformationRepository.js";
 import type { ISentenceTransformation, ISentenceTransformationCreateParams, ISentenceTransformationUpdateParams } from "../../models/sentenceTransformation/sentenceTransformationTypes.js";
+import type { IPaginationQueryType } from "../../types/sharedTypes.js";
 
 class SentenceTransformationService {
     private repository: SentenceTransformationRepository;
@@ -22,13 +23,9 @@ class SentenceTransformationService {
 
     async getPaginateSentenceTransformations(
         filter: QueryFilter<ISentenceTransformation>,
-        page = 1,
-        limit = 10
+        paginationQuery: IPaginationQueryType
     ){
-        return await this.repository.findPaginated(filter, {
-            page,
-            limit
-        })
+        return await this.repository.findPaginated(filter, paginationQuery)
     }
 
     async updateSentenceTransformation(id:string, data: Partial<ISentenceTransformationUpdateParams>){

@@ -5,6 +5,7 @@ import { rawExpressionCreateInputZodSchema, rawExpressionZodSchema } from "../..
 import { rawExpressionGenerationInputZodSchema } from "../../generation/schemas/rawExpressionZodSchemas.js";
 import { generateRawExpression } from "../../generation/generators/rawExpressionGenerator.js";
 import { filterGeneratedRawExpressions } from "../../utils/rawExpressionUtils.js";
+import type { IPaginationQueryType } from "../../types/sharedTypes.js";
 
 class RawExpressionService {
     private repository: RawExpressionRepository;
@@ -55,13 +56,9 @@ class RawExpressionService {
 
     async getPaginatedRawExpression(
         filter: QueryFilter<IRawExpression>,
-        page = 1,
-        limit = 10
+        paginationQuery: IPaginationQueryType
     ){
-        return await this.repository.findPaginated(filter, {
-            page,
-            limit
-        })
+        return await this.repository.findPaginated(filter, paginationQuery)
     }
 
     async updateRawExpression(

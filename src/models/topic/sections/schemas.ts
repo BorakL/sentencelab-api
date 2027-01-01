@@ -1,5 +1,6 @@
 
 import { Schema } from "mongoose";
+import type { SectionType } from "../../../types/grammarSectionSchemas.js";
 
 
 // Examples
@@ -263,3 +264,16 @@ export const patternsSchema = new Schema({
         }
     }
 }, { _id: false });
+
+
+
+// SECTIONS WITH NARRATION
+export const sectionsWithNarration: SectionType[] = [
+    "stages",
+    "howToForm",
+    "formation",
+    "types",
+    "comparison",
+    "commonMistakes",
+    "patterns"
+];

@@ -1,7 +1,7 @@
 import geminiClient from "../../ai/geminiClient.js";
 import type { IRawSentenceGenerationParams } from "../types/rawSentenceTypes.js";
 import { buildRawSentencePrompt } from "../prompts/rawSentencePrompt.js";
-import { rawSentenceAIOutputZodSchema } from "../schemas/rawSentenceZodSchemas.js";
+import { rawSentenceGenerationOutputZodSchema } from "../schemas/rawSentenceZodSchemas.js";
 
 
 export const generateRawSentence = async (params: IRawSentenceGenerationParams) => {
@@ -22,7 +22,7 @@ export const generateRawSentence = async (params: IRawSentenceGenerationParams) 
     }
 
     // 4. Validate AI response
-    const validatedResponse = rawSentenceAIOutputZodSchema.parse(parsedResponse);
+    const validatedResponse = rawSentenceGenerationOutputZodSchema.parse(parsedResponse);
 
     // 5. Return generated topic data
     return {

@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 
-export const subCategoryTranslationsSchema = new mongoose.Schema({
+export const subcategoryTranslationsSchema = new mongoose.Schema({
     title: {
         type: String,
         required: true,

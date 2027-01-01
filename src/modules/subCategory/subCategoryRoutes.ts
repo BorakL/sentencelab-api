@@ -2,55 +2,55 @@
 import { Router } from "express";
 import validatePagination from "../../middleware/validatePagination.js";
 import validateObjectId from "../../middleware/validateObjectId.js";
-import subCategoryController from "./subCategoryController.js";
+import subcategoryController from "./subcategoryController.js";
 
 const router = Router();
 
 
-/////////////// CREATE CATEGORY ///////////////
+/////////////// CREATE SUBCATEGORY ///////////////
 
 router.post("/", (req, res, next) =>
-    subCategoryController.createSubCategory(req, res, next)
+    subcategoryController.createSubcategory(req, res, next)
 );
 
 
-/////////////// GET CATEGORIES ///////////////
+/////////////// GET SUBCATEGORIES ///////////////
 
 router.get(
     "/",
     validatePagination,
     (req, res, next) =>
-        subCategoryController.getPaginatedSubCategories(req, res, next)
+        subcategoryController.getPaginatedSubcategories(req, res, next)
 );
 
 
-/////////////// GET CATEGORY BY ID ///////////////
+/////////////// GET SUBCATEGORY BY ID ///////////////
 
 router.get(
     "/:id",
     validateObjectId,
     (req, res, next) =>
-        subCategoryController.getSubCategoryById(req, res, next)
+        subcategoryController.getSubcategoryById(req, res, next)
 );
 
 
-/////////////// UPDATE CATEGORY ///////////////
+/////////////// UPDATE SUBCATEGORY ///////////////
 
 router.patch(
     "/:id",
     validateObjectId,
     (req, res, next) =>
-        subCategoryController.updateSubCategory(req, res, next)
+        subcategoryController.updateSubcategory(req, res, next)
 );
 
 
-/////////////// DELETE CATEGORY ///////////////
+/////////////// DELETE SUBCATEGORY ///////////////
 
 router.delete(
     "/:id",
     validateObjectId,
     (req, res, next) =>
-        subCategoryController.deleteSubCategory(req, res, next)
+        subcategoryController.deleteSubcategory(req, res, next)
 );
 
 

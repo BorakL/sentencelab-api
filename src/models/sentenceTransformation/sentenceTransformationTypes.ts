@@ -1,4 +1,4 @@
-import type { Model, Types } from "mongoose";
+import type { Document, Model, Types } from "mongoose";
 import type z from "zod";
 import type {  sentenceTransformationCreateParamsSchema, sentenceTransformationSchema, sentenceTransformationTranslationSchema, sentenceTransformationUpdateParamsSchema, transformationExampleSchema, transformationGenerationResultSchema, transformationRawSentenceSchema } from "./sentenceTransformationZodShemas.js";
 

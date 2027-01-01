@@ -1,42 +1,67 @@
-import type { QueryFilter } from "mongoose";
-import type { ICategory } from "../../models/category/categoryTypes.js";
+import type { QueryFilter, Types } from "mongoose";
 import type { IPaginationQueryType } from "../../types/sharedTypes.js";
-import type SubCategoryRepository from "./subCategoryRepository.js";
-import type { ISubCategory } from "../../models/subCategory/subCategoryTypes.js";
+import type SubcategoryRepository from "./subcategoryRepository.js";
+import type { ISubcategoryCreateInput, ISubcategoryDoc, ISubcategoryUpdateInput } from "../../models/subcategory/subcategoryTypes.js";
+import type CategoryRepository from "../category/categoryRepository.js";
+import { NotFoundError } from "../../errors/notFoundError.js";
+import slugify from "slugify";
 
-class SubCategoryService {
-    private repository: SubCategoryRepository;
-    
-    constructor(repository: SubCategoryRepository){
-        this.repository = repository;
+class SubcategoryService {
+    constructor(
+        private repository: SubcategoryRepository,
+        private categoryRepository: CategoryRepository
+    ){}
+
+    private async validateCategory(categoryId: string | Types.ObjectId){
+        const category = await this.categoryRepository.findById(categoryId);
+        if(!category){
+            throw new NotFoundError("Category not found");
+        }
     }
-    
-    async createSubCategory(data: ISubCategory){
+
+    async createSubcategory(data: ISubcategoryCreateInput){
+        await this.validateCategory(data.categoryId);
         return await this.repository.createOne(data)
     }
 
-    async getSubCategoryById(id:string){
+    async getSubcategoryById(id: string){
         return await this.repository.findById(id)
     }
 
-    async getAllSubCategories(filter:QueryFilter<ISubCategory>){
+    async getAllSubcategories(filter: QueryFilter<ISubcategoryDoc>){
         return await this.repository.findMany(filter);
     }
 
-    async getPaginatedSubCategories(
-        filter: QueryFilter<ISubCategory>,
+    async getPaginatedSubcategories(
+        filter: QueryFilter<ISubcategoryDoc>,
         paginationQuery: IPaginationQueryType
     ) {
         return this.repository.findPaginated(filter, paginationQuery);
     }
 
-    async updateSubCategory(id:string, data:Partial<ICategory>){
-        return await this.repository.updateById(id,data);
+    async updateSubcategory(id:string, data:ISubcategoryUpdateInput){
+        if(data.categoryId !== undefined){
+            await this.validateCategory(data.categoryId)
+        }
+        const updateData = {
+            ...data,
+            ...(data.title !== undefined && {
+                slug: slugify(data.title, {
+                    lower: true,
+                    strict: true
+                })
+            })
+        };
+
+        return await this.repository.updateById(
+            id,
+            updateData
+        );
     }
 
-    async deleteSubCategory(id:string){
+    async deleteSubcategory(id:string){
         return await this.repository.deleteById(id)
     }
 }
 
-export default SubCategoryService;
+export default SubcategoryService;

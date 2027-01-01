@@ -14,6 +14,10 @@ export const sectionSchema = new mongoose.Schema(
         title: {
             type: String,
             trim: true
+        },
+        narration: {
+            type: String,
+            trim: true
         }
     },
     {
@@ -98,6 +102,11 @@ export const topicTranslationSchema = new mongoose.Schema(
             },
             sections: {
                 type: [sectionTranslationBaseSchema],
+                required: true
+            },
+            narration: {
+                type: String,
+                trim: true,
                 required: true
             }
         },

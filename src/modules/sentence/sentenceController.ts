@@ -1,6 +1,8 @@
 import type { NextFunction, Request, Response } from "express";
 import SentenceService from "./sentenceService.js";
 import SentenceRepository from "./sentenceRepository.js";
+import { paginationQueryZodSchema } from "../../types/sharedZodSchemas.js";
+import { sentenceQueryZodSchema } from "../../models/sentence/sentenceZodShemas.js";
 
 class SentenceController {
     private service: SentenceService;
@@ -47,9 +49,9 @@ class SentenceController {
 
     async getPaginatedSentences(req:Request, res:Response, next:NextFunction){
         try{
-            const page = Number(req.query.page) || 1;
-            const limit = Number(req.query.limit) || 10;
-            const sentences = await this.service.getPaginateSentences({},page,limit)
+            const paginationQuery = paginationQueryZodSchema.parse(req.query);
+            const filter = sentenceQueryZodSchema.parse(req.query)
+            const sentences = await this.service.getPaginateSentences(filter,paginationQuery)
             res.status(200).json({
                 success: true,
                 data: sentences

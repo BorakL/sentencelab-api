@@ -1,18 +1,50 @@
-import type { Model, Document } from "mongoose";
+import type {
+    Model,
+    Document,
+    Types
+} from "mongoose";
+
 import type { z } from "zod";
-import type { subCategoryTranslationZodSchema, subCategoryZodSchema } from "./subCategoryZodShemas.js";
 
-/////////////// SUBSCHEMAS INTERFACES ///////////////
+import type {
+    subcategoryTranslationZodSchema,
+    subcategoryZodSchema,
+    subcategoryCreateZodSchema,
+    subcategoryUpdateZodSchema
+} from "./subcategoryZodShemas.js";
 
-export interface ISubCategoryTranslations extends z.infer<typeof subCategoryTranslationZodSchema> {}
+// TRANSLATION
 
+export interface ISubcategoryTranslations
+    extends z.infer<
+        typeof subcategoryTranslationZodSchema
+    > {}
 
-/////////////// MAIN (SCHEMA) INTERFACE ///////////////
+// INPUT TYPES
 
-export interface ISubCategory extends z.infer<typeof subCategoryZodSchema> {}
+export type ISubcategoryCreateInput =
+    z.infer<typeof subcategoryCreateZodSchema>;
 
+export type ISubcategoryUpdateInput =
+    z.infer<typeof subcategoryUpdateZodSchema>;
 
-/////////////// DOCUMENT, MODEL INTERFACES ///////////////
+// STORED DATA
 
-export interface ISubCategoryDoc extends ISubCategory, Document {}
-export interface ISubCategoryModel extends Model<ISubCategoryDoc> {}
+export interface ISubcategory extends Omit<
+    z.infer<typeof subcategoryZodSchema>,
+    "categoryId" | "slug" | "translations"
+> {
+    categoryId: Types.ObjectId;
+    slug: string;
+    translations: Map<string, ISubcategoryTranslations>;
+    createdAt: Date;
+    updatedAt: Date;
+}
+
+// DOCUMENT AND MODEL
+
+export interface ISubcategoryDoc
+    extends ISubcategory, Document {}
+
+export interface ISubcategoryModel
+    extends Model<ISubcategoryDoc> {}

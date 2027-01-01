@@ -11,6 +11,10 @@ export const sectionTranslationBaseSchema = new mongoose.Schema(
         title: {
             type: String,
             trim: true
+        },
+        narration: {
+            type: String,
+            trim: true
         }
     },
     {

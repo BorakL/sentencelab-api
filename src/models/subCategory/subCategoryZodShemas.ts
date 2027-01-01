@@ -1,10 +1,9 @@
 import z from "zod";
-import { AREAS } from "../../types/sharedTypes.js";
 import { objectIdZodSchema } from "../../utils/zodSchemas.js";
 
 /////////////// SUBSCHEMAS ///////////////
 
-export const subCategoryTranslationZodSchema = z.object({
+export const subcategoryTranslationZodSchema = z.object({
     title: z.string().trim().min(1),
     about: z.string().trim().min(1),
     narration: z.string().trim().min(1)
@@ -13,23 +12,39 @@ export const subCategoryTranslationZodSchema = z.object({
 
 /////////////// MAIN SCHEMA ///////////////
 
-export const subCategoryZodSchema = z.object({
+export const subcategoryZodSchema = z.object({
     title: z.string().trim().min(1),
     about: z.string().trim().min(1),
+    categoryId: objectIdZodSchema,
     slug: z.string().optional(),
     narration: z.string().trim().min(1),
     translations: z.record(
         z.string(),
-        subCategoryTranslationZodSchema
+        subcategoryTranslationZodSchema
     ).default({})
 })
 
 
-/////////////// QUERY SCHEMA ///////////////
-export const subCategoryQueryZodSchema = z.object({
+// CREATE SCHEMA
+
+export const subcategoryCreateZodSchema =
+    subcategoryZodSchema.omit({
+        slug: true,
+        translations: true
+    });
+
+// UPDATE SCHEMA
+
+export const subcategoryUpdateZodSchema =
+    subcategoryCreateZodSchema.partial();
+
+
+
+// QUERY SCHEMA
+export const subcategoryQueryZodSchema = z.object({
     title: z.string()
-        .transform(value => value.toLowerCase())
+        .trim()
+        .toLowerCase()
         .optional(),
-    page: z.coerce.number().int().positive().default(1),
-    limit: z.coerce.number().int().positive().default(10),
-})
+    categoryId: objectIdZodSchema.optional()
+});

@@ -1,59 +1,63 @@
-import type { NextFunction, Request, Response } from "express";
-import CategoryService from "./subCategoryService.js";
-import CategoryRepository from "./subCategoryRepository.js";
+import type { NextFunction, Request, Response } from "express"; 
 import { escapeRegex } from "../../utils/expressionUtils.js";
 import { paginationQueryZodSchema } from "../../types/sharedZodSchemas.js";
-import type SubCategoryService from "./subCategoryService.js";
-import { subCategoryQueryZodSchema } from "../../models/subCategory/subCategoryZodShemas.js";
+import { subcategoryQueryZodSchema, subcategoryUpdateZodSchema, subcategoryZodSchema } from "../../models/subcategory/subcategoryZodShemas.js";
+import SubcategoryRepository from "./subcategoryRepository.js";
+import SubcategoryService from "./subcategoryService.js";
+import CategoryRepository from "../category/categoryRepository.js";
 
-class SubCategoryController {
-    private service: SubCategoryService;
-    constructor(service: SubCategoryService){
+class SubcategoryController {
+    private service: SubcategoryService;
+    constructor(service: SubcategoryService){
         this.service = service;
     }
 
-    async createSubCategory(req:Request, res: Response, next: NextFunction) {
+    async createSubcategory(req:Request, res: Response, next: NextFunction) {
         try{
-            const subCategory = await this.service.createSubCategory(req.body);
+            const data = subcategoryZodSchema.parse(req.body);
+            const subcategory = await this.service.createSubcategory(data);
             res.status(201).json({
                 success: true,
-                data: subCategory
+                data: subcategory
             })
         }catch(error){
             next(error)
         }
     }
 
-    async getSubCategoryById(req:Request<{id:string}>, res:Response, next:NextFunction){
+    async getSubcategoryById(req:Request<{id:string}>, res:Response, next:NextFunction){
         try{
-            const subCategory = await this.service.getSubCategoryById(req.params.id);
+            const subcategory = await this.service.getSubcategoryById(req.params.id);
             res.status(200).json({
                 success: true,
-                data: subCategory
+                data: subcategory
             })
         }catch(error){
             next(error);
         }
     }
 
-    async getAllSubCategories(req:Request, res:Response, next:NextFunction){
+    async getAllSubcategories(req:Request, res:Response, next:NextFunction){
         try{
-            const subCategories = await this.service.getAllSubCategories(req.query);
+            const subcategories = await this.service.getAllSubcategories(req.query);
             res.status(200).json({
                 success: true,
-                data: subCategories
+                data: subcategories
             })
         }catch(error){
             next(error);
         }
     }
 
-    async getPaginatedSubCategories(req:Request, res:Response, next:NextFunction){
+    async getPaginatedSubcategories(req:Request, res:Response, next:NextFunction){
         try{
-            const query = subCategoryQueryZodSchema.parse(req.query);
+            const query = subcategoryQueryZodSchema.parse(req.query);
             const paginationQuery = paginationQueryZodSchema.parse(req.query);
-            const {title} = query;
+            const {title, categoryId} = query;
             const filter = {
+                ...(categoryId && {
+                    categoryId
+                }),
                 ...(title && {
                     title:{
                         $regex: escapeRegex(title),
@@ -61,37 +65,38 @@ class SubCategoryController {
                     }
                 })
             };
-            const subCategories = await this.service.getPaginatedSubCategories(
+            const subcategories = await this.service.getPaginatedSubcategories(
                 filter,
                 paginationQuery
             );
             res.status(200).json({
                 success: true,
-                data: subCategories
+                data: subcategories
             })
         }catch(error){
             next(error)
         }
     }
 
-    async updateSubCategory(req:Request<{id:string}>, res:Response, next:NextFunction){
+    async updateSubcategory(req:Request<{id:string}>, res:Response, next:NextFunction){
         try{
-            const updatedSubCategory = await this.service.updateSubCategory(req.params.id, req.body);
-            res.status(201).json({
-                success: true,
-                data: updatedSubCategory
-            })
-        }catch(error){
-            next(error)
-        }
-    }
-
-    async deleteSubCategory(req:Request<{id:string}>, res:Response, next:NextFunction){
-        try{
-            const deletedSubCategory = await this.service.deleteSubCategory(req.params.id);
+            const data = subcategoryUpdateZodSchema.parse(req.body);
+            const updatedSubcategory = await this.service.updateSubcategory(req.params.id, data);
             res.status(200).json({
                 success: true,
-                data: deletedSubCategory
+                data: updatedSubcategory
+            })
+        }catch(error){
+            next(error)
+        }
+    }
+
+    async deleteSubcategory(req:Request<{id:string}>, res:Response, next:NextFunction){
+        try{
+            const deletedSubcategory = await this.service.deleteSubcategory(req.params.id);
+            res.status(200).json({
+                success: true,
+                data: deletedSubcategory
             })
         }catch(error){
             next(error)
@@ -99,7 +104,8 @@ class SubCategoryController {
     }
 }
 
-const subCategoryRepository = new CategoryRepository();
-const subCategoryService = new CategoryService(subCategoryRepository);
+const subcategoryRepository = new SubcategoryRepository();
+const categoryRepository = new CategoryRepository();
+const subcategoryService = new SubcategoryService(subcategoryRepository, categoryRepository);
 
-export default new SubCategoryController(subCategoryService);
+export default new SubcategoryController(subcategoryService);

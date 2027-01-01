@@ -1,8 +1,8 @@
 import type { NextFunction, Request, Response } from "express";
 import RawExpressionService from "./rawExpressionService.js";
 import RawExpressionRepository from "./rawExpressionRepository.js";
-import { success } from "zod";
-import type { ExpressionType } from "../../types/grammarTypes.js";
+import { paginationQueryZodSchema } from "../../types/sharedZodSchemas.js";
+import { rawExpressionQueryZodSchema } from "../../models/rawExpression/rawExpressionZodShemas.js";
 
 class RawExpressionController {
     private service: RawExpressionService;
@@ -49,9 +49,9 @@ class RawExpressionController {
 
     async getPaginatedRawExpressions(req:Request, res:Response, next:NextFunction){
         try{
-            const page = Number(req.query.page) || 1;
-            const limit = Number(req.query.limit) || 10;
-            const rawExpressions = await this.service.getPaginatedRawExpression({},page,limit);
+            const paginationQuery = paginationQueryZodSchema.parse(req.query)
+            const filter = rawExpressionQueryZodSchema.parse(req.query)
+            const rawExpressions = await this.service.getPaginatedRawExpression(filter,paginationQuery);
             res.status(200).json({
                 success: true,
                 data: rawExpressions

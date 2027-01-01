@@ -1,6 +1,6 @@
 import type z from "zod";
-import type { rawExpressionCreateInputZodSchema, rawExpressionItemZodSchema, rawExpressionZodSchema } from "./rawExpressionZodShemas.js";
-import type { Model, Types } from "mongoose";
+import type { rawExpressionCreateInputZodSchema, rawExpressionItemZodSchema, rawExpressionQueryZodSchema, rawExpressionZodSchema } from "./rawExpressionZodShemas.js";
+import type { Document, Model, Types } from "mongoose";
 
 /////////////// SUBSCHEMAS INTERFACES ///////////////
 
@@ -25,7 +25,9 @@ export interface IRawExpressionModel extends Model<IRawExpressionDoc> {}
 
 
 /////////////// QUERY INTERFACES ///////////////
-
+export interface IRawExpressionQuery extends z.infer<
+    typeof rawExpressionQueryZodSchema
+>{}
 
 
 /////////////// RAW EXPRESSION CREATE PARAMS ///////////////

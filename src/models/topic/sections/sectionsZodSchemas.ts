@@ -5,7 +5,8 @@ const examplesArray = z.array(exampleText).min(1);
 
 // Section Base
 const sectionBaseZodSchema = z.object({
-    title: z.string().trim().min(1).optional()
+    title: z.string().trim().min(1).optional(),
+    narration: z.string().trim().min(1).optional()
 });
 
 // Examples

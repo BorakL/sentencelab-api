@@ -78,6 +78,7 @@ export type ITopic = Omit<
 
     uses?: ITopicUseStored[];
     sections: ISectionStored[];
+    narration: string;
 
     translations?: Map<string, ITopicTranslationStored>;
 

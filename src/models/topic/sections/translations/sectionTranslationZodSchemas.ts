@@ -6,7 +6,8 @@ const translatedExamples = z.array(translatedText).min(1);
 
 const sectionTranslationBaseZodSchema = z.object({
     sectionId: z.string().min(1),
-    title: translatedText.optional()
+    title: translatedText.optional(),
+    narration: translatedText.optional()
 });
 
 export const examplesTranslationZodSchema =

@@ -1,15 +1,13 @@
 import mongoose from "mongoose";
 import slugify from "slugify";
 import { Schema } from "mongoose";
-import { subCategoryTranslationsSchema } from "./subCategorySubschemas.js";
-import type { ISubCategoryDoc, ISubCategoryModel } from "./subCategoryTypes.js";
+import { subcategoryTranslationsSchema } from "./subcategorySubschemas.js";
+import type { ISubcategoryDoc, ISubcategoryModel } from "./subcategoryTypes.js";
 
-
-const subCategorySchema = new mongoose.Schema({
+const subcategorySchema = new mongoose.Schema({
     title: {
         type: String,
         required: [true, "Title is required"],
-        unique: true,
         trim: true
     },
     about: {
@@ -20,7 +18,7 @@ const subCategorySchema = new mongoose.Schema({
     categoryId: {
         type: Schema.Types.ObjectId,
         ref: "Category",
-        reqired: true
+        required: true
     },
     slug: {
         type: String,
@@ -34,19 +32,34 @@ const subCategorySchema = new mongoose.Schema({
     },
     translations: {
         type: Map,
-        of: subCategoryTranslationsSchema,
+        of: subcategoryTranslationsSchema,
         default: {}
     }
 },{
     timestamps: true
 })
 
-subCategorySchema.pre("validate", async function(){
-    if(this.isNew || this.isModified("title")){
-        this.slug = slugify(this.title, {lower: true, strict: true});
+subcategorySchema.pre("validate", function () {
+    if (
+        this.title &&
+        (
+            this.isNew ||
+            this.isModified("title") ||
+            !this.slug
+        )
+    ) {
+        this.slug = slugify(this.title, {
+            lower: true,
+            strict: true
+        });
     }
-})
+});
 
-const subCategoryModel = mongoose.model<ISubCategoryDoc,ISubCategoryModel>("subCategory", subCategorySchema)
+subcategorySchema.index(
+    { title: 1, categoryId: 1 },
+    { unique: true }
+);
 
-export default subCategoryModel;
+const subcategoryModel = mongoose.model<ISubcategoryDoc,ISubcategoryModel>("subcategory", subcategorySchema)
+
+export default subcategoryModel;

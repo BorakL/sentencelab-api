@@ -11,9 +11,9 @@ const topicSchema = new mongoose.Schema({
         required: true,
         trim: true
     },
-    categoryId: {
+    subcategoryId: {
         type: Schema.Types.ObjectId,
-        ref: "Category",
+        ref: "Subcategory",
         required: true
     },
     explanation: {
@@ -47,6 +47,11 @@ const topicSchema = new mongoose.Schema({
                 (Array.isArray(value) && value.length > 0),
             message: "Uses must contain at least one item."
         }
+    },
+    narration: {
+        type: String,
+        required: true,
+        trim: true
     },
     translations: {
         type: Map,

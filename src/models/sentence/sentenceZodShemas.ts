@@ -69,3 +69,8 @@ export const sentenceUpdateParamsZodSchema = sentenceCreateParamsZodSchema
         data => Object.keys(data).length > 0,
         "At least one field must be provided"
     );
+
+/////////////// QUERY SCHEMA ///////////////
+export const sentenceQueryZodSchema = z.object({
+    topic: z.string().trim().min(1)
+})

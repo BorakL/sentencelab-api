@@ -30,12 +30,12 @@ Vary the expressions and grammatical structures used to communicate the same int
 
 
 const LEVEL_INSTRUCTIONS: Record<LevelType, string> = {
-    A1: "Use very basic vocabulary and simple grammatical structures. Focus on short, clear sentences.",
-    A2: "Use basic everyday vocabulary and common grammatical structures. Sentences can contain simple expansions and familiar expressions.",
-    B1: "Use common vocabulary with some variety, including phrasal verbs and more varied grammatical structures.",
-    B2: "Use a wider range of vocabulary, natural expressions and more complex grammatical structures.",
-    C1: "Use advanced vocabulary, nuanced expressions and sophisticated grammatical structures while maintaining natural language.",
-    C2: "Use a highly nuanced and precise range of vocabulary and grammatical structures, reflecting near-native language proficiency."
+    a1: "Use very basic vocabulary and simple grammatical structures. Focus on short, clear sentences.",
+    a2: "Use basic everyday vocabulary and common grammatical structures. Sentences can contain simple expansions and familiar expressions.",
+    b1: "Use common vocabulary with some variety, including phrasal verbs and more varied grammatical structures.",
+    b2: "Use a wider range of vocabulary, natural expressions and more complex grammatical structures.",
+    c1: "Use advanced vocabulary, nuanced expressions and sophisticated grammatical structures while maintaining natural language.",
+    c2: "Use a highly nuanced and precise range of vocabulary and grammatical structures, reflecting near-native language proficiency."
 };
 
 

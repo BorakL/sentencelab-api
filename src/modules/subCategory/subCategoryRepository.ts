@@ -1,12 +1,12 @@
 import BaseRepository from "../../repositories/baseRepository.js";
-import type { ISubCategoryDoc } from "../../models/subCategory/subCategoryTypes.js";
-import subCategoryModel from "../../models/subCategory/subCategoryModel.js";
+import subcategoryModel from "../../models/subcategory/subcategoryModel.js";
+import type { ISubcategoryDoc } from "../../models/subcategory/subcategoryTypes.js";
 
-class SubCategoryRepository extends BaseRepository<ISubCategoryDoc>{
+class SubcategoryRepository extends BaseRepository<ISubcategoryDoc>{
     constructor(){
-        super(subCategoryModel)
+        super(subcategoryModel)
     }
 }
 
 
-export default SubCategoryRepository;
+export default SubcategoryRepository;

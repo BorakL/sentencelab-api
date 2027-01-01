@@ -1,6 +1,7 @@
 import type { NextFunction, Request, Response } from "express";
 import SentenceTransformationService from "./sentenceTransformationService.js";
 import SentenceTransformationRepository from "./sentenceTransformationRepository.js";
+import { paginationQueryZodSchema } from "../../types/sharedZodSchemas.js";
 
 class SentenceTransformationController {
     private service: SentenceTransformationService;
@@ -46,9 +47,8 @@ class SentenceTransformationController {
 
     async getPaginatedSentenceTransformations(req:Request, res:Response, next:NextFunction){
         try{
-            const page = Number(req.query.page) || 1;
-            const limit = Number(req.query.limit) || 10;
-            const sentenceTransformations = await this.service.getPaginateSentenceTransformations({},page,limit)
+            const paginationQuery = paginationQueryZodSchema.parse(req.query);
+            const sentenceTransformations = await this.service.getPaginateSentenceTransformations({},paginationQuery)
             res.status(200).json({
                 success: true,
                 data: sentenceTransformations

@@ -2,6 +2,7 @@ import type { QueryFilter } from "mongoose";
 import type { ISentence, ISentenceCreateParams, ISentenceUpdateParams } from "../../models/sentence/sentenceTypes.js";
 import type SentenceRepository from "./sentenceRepository.js";
 import type { IExpression } from "../../models/expression/expressionTypes.js";
+import type { IPaginationQueryType } from "../../types/sharedTypes.js";
 
 class SentenceService{
     private repository: SentenceRepository;
@@ -21,16 +22,12 @@ class SentenceService{
         return await this.repository.findMany(filter);
     }
 
-    // async getPaginateSentences(
-    //     filter: QueryFilter<IExpression>,
-    //     page = 1,
-    //     limit = 10
-    // ){
-    //     return await this.repository.findPaginated(filter, {
-    //         page,
-    //         limit
-    //     })
-    // }
+    async getPaginateSentences(
+        filter: QueryFilter<ISentence>,
+        paginationQuery: IPaginationQueryType
+    ){
+        return await this.repository.findPaginated(filter, paginationQuery)
+    }
 
     async updateSentence(id:string, data: Partial<ISentenceUpdateParams>){
         return await this.repository.updateById(id, data)

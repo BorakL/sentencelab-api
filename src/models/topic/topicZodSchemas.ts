@@ -34,7 +34,8 @@ export const topicTranslationZodSchema = z.object({
         ).min(1).optional(),
     sections: z.array(
             sectionTranslationZodSchema
-        )
+        ),
+    narration: z.string().trim().min(1)
 });
 
 /////////////// MAIN SCHEMA ///////////////
@@ -47,6 +48,7 @@ export const topicZodSchema = z.object({
     slug: z.string().trim().min(1).optional(),
     sections: z.array(sectionZodSchema).min(1),
     uses: z.array(useZodSchema).min(1).optional(),
+    narration: z.string().trim().min(1),
     translations: z.partialRecord(
         z.enum(TRANSLATION_LANGUAGE),
         topicTranslationZodSchema

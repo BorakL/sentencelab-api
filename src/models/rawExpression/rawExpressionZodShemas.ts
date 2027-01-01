@@ -21,3 +21,11 @@ export const rawExpressionCreateInputZodSchema = z.object({
     maxCount: z.number().max(30),
     customInstructions: z.string().optional()
 });
+
+
+
+/////////////// QUERY SCHEMA ///////////////
+export const rawExpressionQueryZodSchema = z.object({
+    type: z.enum(EXPRESSION_TYPES),
+    letter: z.enum(ENGLISH_LETTERS)
+})
